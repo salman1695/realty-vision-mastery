@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Marcellus, Hanken_Grotesk } from "next/font/google";
+import { AuthProvider } from "@/context/AuthContext";
 import "./globals.css";
 
 // ── Font Configuration ───────────────────────────────────────────────
@@ -51,7 +52,9 @@ export default function RootLayout({
       className={`${marcellus.variable} ${hankenGrotesk.variable}`}
       suppressHydrationWarning
     >
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        <AuthProvider>{children}</AuthProvider>
+      </body>
     </html>
   );
 }

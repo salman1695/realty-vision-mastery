@@ -108,7 +108,7 @@ export default function CoursesPage() {
 
                 return (
                   <FadeInUp key={course.id} delay={idx * 0.08}>
-                    <div className="relative rounded-xl bg-[#F3F6FA] border border-[#DCE3EC] hover:border-[#C9A24B] hover:-translate-y-1 transition-all duration-300 p-7 h-full flex flex-col shadow-sm hover:shadow-[0_18px_40px_rgba(11,31,58,0.08)]">
+                    <div className="relative rounded-xl bg-[#F3F6FA] border border-[#DCE3EC] hover:border-[#C9A24B]/60 hover:-translate-y-1 transition-all duration-300 p-7 h-full flex flex-col shadow-sm hover:shadow-[0_12px_40px_-12px_rgba(201,162,75,0.25)]">
                       <div className="absolute top-0 left-6 right-6 h-[2px] bg-gradient-to-r from-transparent via-[#C9A24B] to-transparent" />
 
                       <div className="flex items-center justify-between gap-2 mb-4">

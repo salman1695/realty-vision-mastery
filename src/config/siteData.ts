@@ -45,21 +45,48 @@ export const VERIFIED_STATS = [
   },
 ] as const;
 
-// ── Academy Core Modules ─────────────────────────────────────────────
+// ── Academy Core Modules (7-Module Curriculum) ───────────────────────
 export const ACADEMY_MODULES: AcademyModule[] = [
   {
     id: 1,
-    title: "Founder's Message & Vision",
-    subtitle: "The Blueprint for Real Estate Mastery",
+    title: "Founder's Message, Mission & Philosophy",
+    subtitle: "The Blueprint for Executive Real Estate Mastery",
     description:
-      "An intimate executive welcome from the founder establishing the mindset, mission, and transformational philosophy behind Realty Vision Mastery Academy. Understand why this curriculum exists and how to extract maximum value.",
+      "An intimate executive welcome from Monique Carter establishing the mindset, ethics, and transformational philosophy behind Realty Vision Mastery Academy™.",
     lessons: [
-      "Personal journey from agent to executive leader",
-      "The philosophy of vision-driven real estate",
-      "How to maximize your Academy experience",
-      "Setting your 90-day transformation milestones",
+      "Welcome & 28-year leadership journey",
+      "The Vision-Driven Real Estate philosophy",
+      "How to execute your 90-day Academy roadmap",
     ],
-    icon: "🎯",
+    subLessons: [
+      { id: "1-1", title: "Welcome & 28-Year Leadership Journey", duration: "08:30" },
+      { id: "1-2", title: "The Vision-Driven Real Estate Philosophy", duration: "10:15" },
+      { id: "1-3", title: "Setting Your 90-Day Academy Roadmap", duration: "07:45" },
+    ],
+    hasAudio: true,
+    hasAssignment: false,
+    flipcards: [
+      {
+        front: "The Vision Gap",
+        back: "The distance between transactional hustle and running an intentional, systems-backed real estate enterprise.",
+      },
+      {
+        front: "Ethics as a Moat",
+        back: "Long-term market dominance comes from repeatable client trust, integrity, and consistent follow-through—not shortcuts.",
+      },
+    ],
+    quiz: {
+      question: "What is the primary goal of Module 1's 90-day Academy roadmap?",
+      options: [
+        "Memorizing every real estate law in all 50 states",
+        "Aligning daily production habits with an intentional executive vision",
+        "Buying as many cold leads as possible on day one",
+      ],
+      correctIndex: 1,
+      explanation:
+        "Monique emphasizes aligning your daily habits and systems with a clear executive vision before scaling spend.",
+    },
+    icon: "target",
     hidePricing: false,
   },
   {
@@ -67,15 +94,41 @@ export const ACADEMY_MODULES: AcademyModule[] = [
     title: "Business Vision & Profit Model",
     subtitle: "Engineering Your Real Estate Enterprise",
     description:
-      "Build the financial architecture of a scalable real estate business. From profit margin modeling to expense optimization, this module delivers the CFO-level thinking every serious agent must master.",
+      "Build the financial architecture of a scalable real estate business. Master profit margin modeling, GCI reverse-engineering, and overhead optimization.",
     lessons: [
       "Profit-first business model design",
-      "GCI targets and reverse engineering your income",
-      "Expense audit and overhead reduction",
-      "Building multiple revenue streams",
-      "Team structure and profitability scaling",
+      "GCI reverse-engineering & transaction math",
+      "Expense audit & overhead reduction",
     ],
-    icon: "📊",
+    subLessons: [
+      { id: "2-1", title: "Profit-First Business Model Design", duration: "12:20" },
+      { id: "2-2", title: "GCI Reverse-Engineering & Deal Math", duration: "11:05" },
+      { id: "2-3", title: "Overhead Audit & Margin Protection", duration: "09:40" },
+    ],
+    hasAudio: true,
+    hasAssignment: true,
+    flipcards: [
+      {
+        front: "GCI vs. Net Profit",
+        back: "Gross Commission Income is vanity; Net Profit after splits, marketing, and overhead is the true health metric of your business.",
+      },
+      {
+        front: "Reverse-Engineered Targets",
+        back: "Divide annual net goal by average commission per side to determine exact weekly conversations and appointments needed.",
+      },
+    ],
+    quiz: {
+      question: "Which metric best measures the true financial health of a real estate business?",
+      options: [
+        "Total social media impressions",
+        "Net profit margin after expenses and splits",
+        "Number of active software subscriptions",
+      ],
+      correctIndex: 1,
+      explanation:
+        "High GCI without expense discipline shrinks take-home income; CFO-level agents manage net profit margin first.",
+    },
+    icon: "chart",
     hidePricing: false,
   },
   {
@@ -83,49 +136,209 @@ export const ACADEMY_MODULES: AcademyModule[] = [
     title: "Market Position & Brand Messaging",
     subtitle: "Becoming the Recognized Authority",
     description:
-      "Craft an unmistakable market identity that commands premium fees and attracts elite clientele. Learn the brand architecture strategies used by top-producing agents generating $5M+ GCI annually.",
+      "Craft an unmistakable market identity that commands premium fees and attracts ideal clients through trust, proof, and strategic positioning.",
     lessons: [
-      "Niche identification and domination strategy",
-      "Personal brand architecture framework",
-      "Authority positioning and thought leadership",
-      "Luxury market messaging and language",
-      "Content strategy for organic authority building",
+      "Niche authority & market positioning",
+      "Brand messaging pillars: Trust, Proof & Positioning",
+      "Luxury listing presentation language",
     ],
-    icon: "👑",
+    subLessons: [
+      { id: "3-1", title: "Niche Authority & Market Positioning", duration: "11:45" },
+      { id: "3-2", title: "Trust, Proof & Positioning Framework", duration: "13:10" },
+      { id: "3-3", title: "Executive Listing Presentation Language", duration: "09:55" },
+    ],
+    hasAudio: true,
+    hasAssignment: true,
+    flipcards: [
+      {
+        front: "Brand Positioning",
+        back: "How prospects perceive your unique value before you ever step into the listing appointment.",
+      },
+      {
+        front: "Proof-Driven Messaging",
+        back: "Pairing verified outcomes ($643M+ volume, 3,572+ transactions, awards) with clear client benefits eliminates fee resistance.",
+      },
+    ],
+    quiz: {
+      question: "Why is clear brand positioning critical before scaling lead generation?",
+      options: [
+        "It eliminates the need to follow up with prospects",
+        "It builds pre-appointment trust so clients don't treat you like a commodity",
+        "It replaces the MLS entirely",
+      ],
+      correctIndex: 1,
+      explanation:
+        "Strong branding establishes trust, proof, and positioning before the first conversation, protecting your commission.",
+    },
+    icon: "crown",
     hidePricing: false,
   },
   {
     id: 4,
-    title: "Lead Generation & Conversion Engine",
-    subtitle: "Building Your Perpetual Client Pipeline",
+    title: "Personal Brand, Google Business Profile, YouTube & VSL",
+    subtitle: "Digital Visibility & Authority Assets",
     description:
-      "Implement a systematic, predictable lead generation machine that runs with or without you. Master multi-channel prospecting, database cultivation, and the conversion psychology that turns contacts into contracts.",
+      "Turn your personal brand into a 24/7 digital magnet using an optimized Google Business Profile, evergreen YouTube content, and a high-converting VSL.",
     lessons: [
-      "Database segmentation and CRM mastery",
-      "Sphere of influence activation campaign",
-      "Digital lead generation and paid traffic",
-      "Conversion scripts and objection handling",
-      "Follow-up systems and pipeline management",
-      "Referral partner network construction",
+      "Google Business Profile optimization & local SEO",
+      "YouTube authority channel blueprint",
+      "Scripting your personal Video Sales Letter (VSL)",
     ],
-    icon: "⚡",
+    subLessons: [
+      { id: "4-1", title: "Google Business Profile & Local Authority", duration: "10:50" },
+      { id: "4-2", title: "YouTube Evergreen Market Blueprint", duration: "14:15" },
+      { id: "4-3", title: "Scripting Your Personal VSL", duration: "11:30" },
+    ],
+    hasAudio: true,
+    hasAssignment: true,
+    flipcards: [
+      {
+        front: "Video Sales Letter (VSL)",
+        back: "A concise 3–5 minute executive video introducing your story, proof, and client process—building trust at scale.",
+      },
+      {
+        front: "Google Business Profile",
+        back: "Your highest-intent local discovery asset; verified reviews and consistent updates drive warm inbound calls.",
+      },
+    ],
+    quiz: {
+      question: "What makes YouTube and Google Business Profile high-leverage brand assets?",
+      options: [
+        "They disappear after 24 hours like stories",
+        "They compound over time and capture high-intent local searches",
+        "They require zero consistency",
+      ],
+      correctIndex: 1,
+      explanation:
+        "Evergreen search assets compound—prospects watching your videos or reading GBP reviews arrive pre-sold.",
+    },
+    icon: "video",
     hidePricing: false,
   },
   {
     id: 5,
+    title: "Lead Generation Systems & Pipeline Economics",
+    subtitle: "Building Your Perpetual Client Pipeline",
+    description:
+      "Design a predictable multi-channel pipeline by pairing Sphere of Influence activation with disciplined cost-per-acquisition and pipeline math.",
+    lessons: [
+      "Database segmentation & SOI activation",
+      "Evaluating paid vs. organic lead economics",
+      "Referral partner network construction",
+    ],
+    subLessons: [
+      { id: "5-1", title: "Database Segmentation & SOI Activation", duration: "12:00" },
+      { id: "5-2", title: "Lead Source Economics & CAC Math", duration: "10:40" },
+      { id: "5-3", title: "Building a Referral Partner Network", duration: "09:20" },
+    ],
+    hasAudio: true,
+    hasAssignment: true,
+    flipcards: [
+      {
+        front: "Pipeline Economics",
+        back: "Measuring cost per conversation, speed-to-appointment, and net ROI per channel instead of vanity lead counts.",
+      },
+      {
+        front: "SOI Activation",
+        back: "Structured, value-first touchpoints to your Sphere of Influence—consistently the highest-margin transaction source.",
+      },
+    ],
+    quiz: {
+      question: "How should you evaluate a new lead generation channel?",
+      options: [
+        "By total raw clicks regardless of conversions",
+        "By cost per appointment, conversion rate, and net ROI per closing",
+        "By whichever ad has the brightest colors",
+      ],
+      correctIndex: 1,
+      explanation:
+        "Pipeline economics focus on cost per qualified appointment and net profit per closed deal.",
+    },
+    icon: "zap",
+    hidePricing: false,
+  },
+  {
+    id: 6,
+    title: "Conversion Engine, Operations & Core Workflows",
+    subtitle: "Turning Contacts Into Closed Contracts",
+    description:
+      "Install repeatable conversion scripts, objection handling, and transaction-to-close operational workflows so no opportunity slips through the cracks.",
+    lessons: [
+      "Speed-to-lead & multi-touch follow-up cadences",
+      "Executive objection handling & appointment setting",
+      "Contract-to-close operational checklists",
+    ],
+    subLessons: [
+      { id: "6-1", title: "Multi-Touch Follow-Up Cadences", duration: "11:25" },
+      { id: "6-2", title: "Objection Handling & Appointment Setting", duration: "13:00" },
+      { id: "6-3", title: "Contract-to-Close Core Workflows", duration: "10:10" },
+    ],
+    hasAudio: true,
+    hasAssignment: true,
+    flipcards: [
+      {
+        front: "Speed-to-Lead",
+        back: "Responding within the first 5 minutes—ideally under 60 seconds—dramatically multiplies contact-to-appointment rates.",
+      },
+      {
+        front: "Standard Operating Workflow",
+        back: "Documented step-by-step checklists from lead intake to closing table so quality never depends on memory.",
+      },
+    ],
+    quiz: {
+      question: "Why do most agents lose warm inbound inquiries?",
+      options: [
+        "Too much follow-up in the first 30 seconds",
+        "Slow initial response and stopping after 1–2 follow-up attempts",
+        "Using a calendar link",
+      ],
+      correctIndex: 1,
+      explanation:
+        "Consistent, timely follow-up across multiple touchpoints converts prospects who aren't ready on the first call.",
+    },
+    icon: "settings",
+    hidePricing: false,
+  },
+  {
+    id: 7,
     title: "Real Estate Technology & AI Stack",
     subtitle: "The Future-Proof Agent's Toolkit",
     description:
-      "Gain a competitive advantage with the exact technology stack used by elite producing agents. From AI-powered CRMs to automated marketing systems, this module reveals the tools that eliminate busywork and amplify results.",
+      "Understand the core technology and AI systems used inside the Academy—CRM automation, speed-to-lead engines, and missed-call assistants—strictly as educational operational leverage.",
     lessons: [
-      "AI tools for listing descriptions and marketing",
-      "CRM automation and lead scoring",
-      "Virtual tour and 3D presentation technology",
-      "Social media automation and scheduling",
-      "Market analysis tools and data intelligence",
-      "Transaction management and e-signature workflows",
+      "Overall Legion AI & CRM system architecture",
+      "Speed-to-lead conversion automation",
+      "Missed-call AI assistant & smart scheduling",
     ],
-    icon: "🤖",
+    subLessons: [
+      { id: "7-1", title: "Overall Academy Tech & CRM Architecture", duration: "11:15" },
+      { id: "7-2", title: "Speed-to-Lead AI Conversion Workflows", duration: "09:50" },
+      { id: "7-3", title: "Missed-Call AI Assistant & Scheduling", duration: "08:45" },
+    ],
+    hasAudio: true,
+    hasAssignment: true,
+    flipcards: [
+      {
+        front: "AI as Leverage",
+        back: "Automation handles instant response, reminders, and routing so you can focus on high-value human advisory.",
+      },
+      {
+        front: "Missed-Call Text-Back",
+        back: "Automatically engaging missed callers within seconds via SMS so opportunities never dial the next agent.",
+      },
+    ],
+    quiz: {
+      question: "What is the primary role of AI and automation in Monique's Academy Tech Stack?",
+      options: [
+        "Replacing the agent at the closing table",
+        "Eliminating slow response gaps and repetitive admin so agents focus on clients",
+        "Sending unverified spam messages",
+      ],
+      correctIndex: 1,
+      explanation:
+        "Technology supports your human relationships by capturing inquiries immediately and keeping your pipeline organized.",
+    },
+    icon: "cpu",
     hidePricing: true,
     comingSoon: false,
   },
@@ -178,7 +391,7 @@ export const COURSES: CourseItem[] = [
     duration: "5 hours",
     level: "Advanced",
     topics: ["Lead Gen", "Sales", "Automation"],
-    moduleRef: 4,
+    moduleRef: 6,
     isFeatured: true,
   },
   {
@@ -190,7 +403,7 @@ export const COURSES: CourseItem[] = [
     duration: "3 hours",
     level: "Advanced",
     topics: ["AI", "Technology", "Automation"],
-    moduleRef: 5,
+    moduleRef: 7,
     isFeatured: false,
   },
 ];

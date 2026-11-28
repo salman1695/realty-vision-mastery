@@ -1,3 +1,22 @@
+// ── Sub-Lesson, Flipcard & Quiz Types ────────────────────────────────
+export interface SubLesson {
+  id: string;
+  title: string;
+  duration: string;
+}
+
+export interface ConceptFlipcard {
+  front: string;
+  back: string;
+}
+
+export interface QuickQuizQuestion {
+  question: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+}
+
 // ── Academy Module Types ────────────────────────────────────────────
 export interface AcademyModule {
   id: number;
@@ -5,6 +24,11 @@ export interface AcademyModule {
   subtitle: string;
   description: string;
   lessons: string[];
+  subLessons: SubLesson[];
+  hasAudio: boolean;
+  hasAssignment: boolean;
+  flipcards: ConceptFlipcard[];
+  quiz: QuickQuizQuestion;
   icon: string;
   hidePricing?: boolean;
   comingSoon?: boolean;

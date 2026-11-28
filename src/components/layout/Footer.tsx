@@ -84,9 +84,8 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-slate-300 hover:text-[#E9D49A] text-sm transition-colors duration-150 group flex items-center gap-1.5"
+                    className="text-slate-300 hover:text-[#E9D49A] text-sm transition-colors duration-150 inline-block"
                   >
-                    <span className="w-3 h-px bg-[#C9A24B]/40 group-hover:bg-[#E9D49A] transition-colors duration-150" />
                     {link.label}
                   </Link>
                 </li>
@@ -102,7 +101,7 @@ export default function Footer() {
             >
               Programs
             </h3>
-            <ul className="space-y-2.5 mb-8">
+            <ul className="space-y-2.5 mb-6">
               {[
                 "Full Academy Access",
                 "Individual Courses",
@@ -111,20 +110,25 @@ export default function Footer() {
                 "Agent Portal",
               ].map((item) => (
                 <li key={item}>
-                  <span className="text-slate-300 text-sm flex items-center gap-1.5 cursor-default">
-                    <span className="w-3 h-px bg-[#C9A24B]/40" />
+                  <span className="text-slate-300 text-sm inline-block cursor-default">
                     {item}
                   </span>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/login"
+                  className="text-sm font-semibold text-[#E9D49A] hover:underline inline-block"
+                >
+                  Academy Portal Login
+                </Link>
+              </li>
             </ul>
 
-            <div className="pt-4 border-t border-[#C9A24B]/15">
-              <p className="text-slate-400 text-xs leading-relaxed">
-                Results not guaranteed. Individual outcomes vary based on
-                market conditions, effort, and experience.
-              </p>
-            </div>
+            <p className="text-slate-400 text-xs leading-relaxed">
+              Results not guaranteed. Individual outcomes vary based on market
+              conditions, effort, and experience.
+            </p>
           </div>
         </div>
 

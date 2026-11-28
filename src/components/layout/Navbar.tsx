@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, useScroll, useMotionValueEvent, useSpring } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { NAV_LINKS } from "@/config/siteData";
@@ -11,6 +12,7 @@ interface NavbarProps {
 }
 
 export default function Navbar({ onOpenWaitlist }: NavbarProps) {
+  const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -22,20 +24,30 @@ export default function Navbar({ onOpenWaitlist }: NavbarProps) {
   });
 
   useMotionValueEvent(scrollY, "change", (latest) => {
-    const previous = scrollY.getPrevious() ?? 0;
+    const prev = scrollY.getPrevious() ?? 0;
     setIsScrolled(latest > 10);
 
-    if (isMobileOpen || latest <= 80) {
+    if (isMobileOpen || latest <= 120) {
       setIsHidden(false);
       return;
     }
 
-    if (latest > previous && latest > 80) {
+    // Ignore tiny scroll deltas to prevent jitter
+    if (Math.abs(latest - prev) < 12) {
+      return;
+    }
+
+    if (latest > prev && latest > 120) {
       setIsHidden(true);
-    } else if (latest < previous) {
+    } else if (latest < prev) {
       setIsHidden(false);
     }
   });
+
+  const isRouteActive = (href: string) =>
+    href === "/"
+      ? pathname === "/"
+      : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <>
@@ -48,7 +60,7 @@ export default function Navbar({ onOpenWaitlist }: NavbarProps) {
 
       <motion.header
         animate={{ y: isHidden ? "-100%" : 0 }}
-        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
         style={{ backgroundColor: "rgba(6, 18, 38, 0.92)" }}
         className={[
           "sticky top-0 z-50 backdrop-blur-md transition-shadow duration-300",
@@ -86,22 +98,50 @@ export default function Navbar({ onOpenWaitlist }: NavbarProps) {
               </div>
             </Link>
 
-            {/* ── Desktop Nav Links with Gold Underline Reveal ── */}
+            {/* ── Desktop Nav Links with Active layoutId Gold Bar ── */}
             <div className="hidden md:flex items-center gap-7">
-              {NAV_LINKS.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="relative text-sm font-medium text-slate-200 hover:text-[#E9D49A] transition-colors duration-200 py-1 group"
-                >
-                  {link.label}
-                  <span className="absolute -bottom-0.5 left-0 right-0 h-px bg-[#C9A24B] scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left" />
-                </Link>
-              ))}
+              {NAV_LINKS.map((link) => {
+                const isActive = isRouteActive(link.href);
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={[
+                      "relative text-sm font-medium transition-colors duration-200 py-1 group",
+                      isActive
+                        ? "text-[#E9D49A] font-semibold"
+                        : "text-slate-200 hover:text-[#E9D49A]",
+                    ].join(" ")}
+                  >
+                    {link.label}
+                    {isActive ? (
+                      <motion.span
+                        layoutId="nav-active-underline"
+                        className="absolute -bottom-1 left-0 right-0 h-[2px] bg-[#C9A24B] rounded-full"
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      />
+                    ) : (
+                      <span className="absolute -bottom-1 left-0 right-0 h-[2px] bg-[#C9A24B]/70 scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left" />
+                    )}
+                  </Link>
+                );
+              })}
             </div>
 
             {/* ── CTA & Mobile Toggle ── */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-4">
+              <Link
+                href="/login"
+                className={[
+                  "hidden sm:inline-block text-xs font-semibold uppercase tracking-wider transition-colors",
+                  isRouteActive("/login")
+                    ? "text-[#E9D49A]"
+                    : "text-slate-300 hover:text-[#E9D49A]",
+                ].join(" ")}
+              >
+                Login
+              </Link>
+
               <button
                 onClick={onOpenWaitlist}
                 className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded bg-[#b91c1c] hover:bg-[#dc2626] text-white border border-[#b91c1c]/80 hover:border-[#dc2626] transition-all duration-200 shadow-[0_0_20px_rgba(185,28,28,0.3)] hover:shadow-[0_0_28px_rgba(220,38,38,0.5)]"
@@ -123,17 +163,32 @@ export default function Navbar({ onOpenWaitlist }: NavbarProps) {
           {/* ── Mobile Menu ── */}
           {isMobileOpen && (
             <div className="md:hidden border-t border-[#C9A24B]/20 py-3 pb-5 space-y-1">
-              {NAV_LINKS.map((link) => (
+              {NAV_LINKS.map((link) => {
+                const isActive = isRouteActive(link.href);
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setIsMobileOpen(false)}
+                    className={[
+                      "block px-4 py-3 text-sm font-medium rounded transition-colors duration-150",
+                      isActive
+                        ? "bg-[#0B1F3A] text-[#E9D49A] border-l-2 border-[#C9A24B] font-semibold"
+                        : "text-slate-200 hover:text-[#E9D49A] hover:bg-[#0B1F3A]",
+                    ].join(" ")}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
+              <div className="px-4 pt-3 space-y-2">
                 <Link
-                  key={link.href}
-                  href={link.href}
+                  href="/login"
                   onClick={() => setIsMobileOpen(false)}
-                  className="block px-4 py-3 text-sm font-medium rounded text-slate-200 hover:text-[#E9D49A] hover:bg-[#0B1F3A] transition-colors duration-150"
+                  className="block w-full py-2.5 text-center text-xs font-semibold uppercase tracking-wider rounded border border-[#C9A24B]/40 text-[#E9D49A] hover:bg-[#0B1F3A] transition-colors"
                 >
-                  {link.label}
+                  Login
                 </Link>
-              ))}
-              <div className="px-4 pt-3">
                 <button
                   onClick={() => {
                     setIsMobileOpen(false);

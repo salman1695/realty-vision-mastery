@@ -285,7 +285,8 @@ export default function TechnologyPage() {
 
             <div className="grid gap-6 md:grid-cols-2 mb-12">
               <FadeInUp>
-                <div className="rounded-xl bg-[#F3F6FA] border border-[#DCE3EC] p-7 h-full">
+                <div className="relative rounded-xl bg-[#F3F6FA] border border-[#DCE3EC] hover:border-[#C9A24B]/60 hover:shadow-[0_12px_40px_-12px_rgba(201,162,75,0.25)] transition-all duration-300 p-7 h-full">
+                  <div className="absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-[#C9A24B]/50 to-transparent" />
                   <p className="text-[#4A5A70] text-xs font-bold uppercase tracking-[0.2em] mb-2">
                     Traditional Approach
                   </p>

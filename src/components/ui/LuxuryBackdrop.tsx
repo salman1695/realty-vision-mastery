@@ -1,23 +1,25 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 interface LuxuryBackdropProps {
-  /** Enable interactive mouse-follow gold radial spotlight (#glow) on hero sections */
+  /** Enable interactive mouse-follow gold radial spotlight */
   enableSpotlight?: boolean;
 }
 
 /**
  * Executive Navy (#061226 -> #0B1F3A) backdrop with radial #17355F highlight,
- * masked subtle architectural grid, and optional mouse-follow gold spotlight (#glow).
+ * masked subtle architectural grid/mesh, and smooth cursor-follow gold spotlight.
  */
-export default function LuxuryBackdrop({ enableSpotlight = false }: LuxuryBackdropProps) {
-  const [mousePos, setMousePos] = useState<{ x: number; y: number } | null>(null);
+export default function LuxuryBackdrop({ enableSpotlight = true }: LuxuryBackdropProps) {
+  const glowRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!enableSpotlight) return;
     const handleMove = (e: MouseEvent) => {
-      setMousePos({ x: e.clientX, y: e.clientY });
+      if (!glowRef.current) return;
+      glowRef.current.style.setProperty("--x", `${e.clientX}px`);
+      glowRef.current.style.setProperty("--y", `${e.clientY}px`);
     };
     window.addEventListener("mousemove", handleMove, { passive: true });
     return () => window.removeEventListener("mousemove", handleMove);
@@ -25,7 +27,7 @@ export default function LuxuryBackdrop({ enableSpotlight = false }: LuxuryBackdr
 
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-      {/* Exact Navy Radial + Linear Gradient */}
+      {/* Executive Navy Radial + Linear Gradient */}
       <div
         className="absolute inset-0"
         style={{
@@ -48,14 +50,24 @@ export default function LuxuryBackdrop({ enableSpotlight = false }: LuxuryBackdr
         }}
       />
 
-      {/* Desktop Mouse-Follow Gold Radial Spotlight (#glow) */}
-      {enableSpotlight && mousePos && (
+      {/* Subtle Ambient Mesh Highlights */}
+      <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#C9A24B]/8 blur-[120px]" />
+      <div className="absolute -bottom-24 right-1/4 w-96 h-96 rounded-full bg-[#17355F]/40 blur-[120px]" />
+
+      {/* Desktop Cursor-Follow Gold Radial Spotlight */}
+      {enableSpotlight && (
         <div
           id="glow"
-          className="hidden lg:block fixed inset-0 z-0 pointer-events-none transition-opacity duration-300"
-          style={{
-            background: `radial-gradient(520px circle at ${mousePos.x}px ${mousePos.y}px, rgba(201, 162, 75, 0.12), transparent 70%)`,
-          }}
+          ref={glowRef}
+          className="hidden lg:block fixed inset-0 z-0 pointer-events-none"
+          style={
+            {
+              "--x": "60%",
+              "--y": "30%",
+              background:
+                "radial-gradient(600px circle at var(--x) var(--y), rgba(201,162,75,0.12), transparent 60%)",
+            } as React.CSSProperties
+          }
         />
       )}
     </div>

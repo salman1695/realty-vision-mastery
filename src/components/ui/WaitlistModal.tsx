@@ -2,7 +2,16 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, CheckCircle, Loader2 } from "lucide-react";
+import {
+  X,
+  CheckCircle,
+  Loader2,
+  User,
+  Mail,
+  Phone,
+  Sparkles,
+  ArrowRight,
+} from "lucide-react";
 import type { LeadFormData, LeadInterest } from "@/types";
 
 interface WaitlistModalProps {
@@ -29,7 +38,6 @@ export default function WaitlistModal({ isOpen, onClose }: WaitlistModalProps) {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
-  // Close on Escape key
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -38,14 +46,11 @@ export default function WaitlistModal({ isOpen, onClose }: WaitlistModalProps) {
     return () => window.removeEventListener("keydown", handleKey);
   }, [isOpen, onClose]);
 
-  // Lock scroll when open
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    return () => {
       document.body.style.overflow = "";
-    }
-    return () => { document.body.style.overflow = ""; };
+    };
   }, [isOpen]);
 
   const handleChange = useCallback(
@@ -67,11 +72,6 @@ export default function WaitlistModal({ isOpen, onClose }: WaitlistModalProps) {
     };
 
     try {
-      /**
-       * GHL Webhook-ready submission.
-       * Replace GHL_WEBHOOK_URL with your actual GoHighLevel webhook endpoint.
-       * The payload shape matches GHL's standard contact form format.
-       */
       const GHL_WEBHOOK_URL = process.env.NEXT_PUBLIC_GHL_WEBHOOK_URL ?? "";
 
       if (GHL_WEBHOOK_URL) {
@@ -82,8 +82,7 @@ export default function WaitlistModal({ isOpen, onClose }: WaitlistModalProps) {
         });
         if (!res.ok) throw new Error("Submission failed");
       } else {
-        // Dev mode: simulate network delay
-        await new Promise((r) => setTimeout(r, 1200));
+        await new Promise((r) => setTimeout(r, 900));
         console.info("[Waitlist] Dev submission payload:", payload);
       }
 
@@ -128,28 +127,27 @@ export default function WaitlistModal({ isOpen, onClose }: WaitlistModalProps) {
             <motion.div
               className={[
                 "relative w-full max-w-lg max-h-[90vh] overflow-y-auto pointer-events-auto",
-                "bg-[#061226] border border-[#C9A24B]/45 rounded-lg",
-                "shadow-[0_24px_80px_rgba(0,0,0,0.9),0_0_60px_rgba(201,162,75,0.12)]",
-                "p-5 sm:p-6",
+                "bg-[#061226]/95 border border-[#C9A24B]/50 rounded-3xl backdrop-blur-xl",
+                "shadow-[0_0_50px_rgba(201,162,75,0.18)]",
+                "p-6 sm:p-7",
               ].join(" ")}
-              initial={{ opacity: 0, y: 32, scale: 0.96 }}
+              initial={{ opacity: 0, y: 28, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 24, scale: 0.97 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              exit={{ opacity: 0, y: 20, scale: 0.97 }}
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
             >
-              {/* Gold top line */}
-              <div className="absolute top-0 left-0 right-0 h-px bg-gold-metallic" />
+              {/* Subtle gold top accent bar */}
+              <div className="absolute top-0 left-0 right-0 h-[2px] bg-gold-metallic" />
 
-              {/* ── Close Button ── */}
+              {/* Close Button */}
               <button
                 onClick={onClose}
-                className="absolute top-3.5 right-3.5 p-1.5 text-slate-400 hover:text-[#d4af37] transition-colors rounded-sm z-10"
+                className="absolute top-3.5 right-3.5 p-1.5 text-slate-400 hover:text-[#E9D49A] transition-colors rounded-sm z-10"
                 aria-label="Close modal"
               >
                 <X size={18} />
               </button>
 
-              {/* ── Success State ── */}
               {status === "success" ? (
                 <div className="py-4 text-center space-y-3">
                   <motion.div
@@ -158,183 +156,167 @@ export default function WaitlistModal({ isOpen, onClose }: WaitlistModalProps) {
                     transition={{ type: "spring", stiffness: 200, damping: 15 }}
                     className="flex justify-center"
                   >
-                    <CheckCircle size={48} className="text-[#d4af37]" strokeWidth={1.5} />
+                    <CheckCircle size={48} className="text-[#E9D49A]" strokeWidth={1.5} />
                   </motion.div>
                   <h2
-                    className="text-gold-metallic font-serif font-bold text-2xl"
-                    style={{ fontFamily: "var(--font-serif)" }}
+                    className="gold-shimmer-text text-2xl"
+                    style={{ fontFamily: "var(--font-display)" }}
                   >
-                    You&apos;re on the List!
+                    You&apos;re on the Priority List
                   </h2>
-                  <p className="text-slate-300 text-sm leading-relaxed">
-                    Thank you, <strong className="text-[#d4af37]">{form.fullName}</strong>!
-                    We&apos;ll be in touch at{" "}
-                    <strong className="text-[#d4af37]">{form.email}</strong> with
-                    exclusive early-access details before our official launch.
-                  </p>
-                  <p className="text-slate-500 text-xs">
-                    Watch for our email — check your spam folder just in case.
+                  <p className="text-slate-200 text-sm leading-relaxed">
+                    Thank you, <strong className="text-[#E9D49A]">{form.fullName}</strong>.
+                    We&apos;ll reach out to{" "}
+                    <strong className="text-[#E9D49A]">{form.email}</strong> with
+                    exclusive early-access details.
                   </p>
                   <button
                     onClick={handleReset}
-                    className="mt-2 px-6 py-2.5 bg-[#1a202c] border border-[#d4af37]/30 hover:border-[#d4af37]/60 text-[#d4af37] text-sm font-medium rounded-sm transition-all duration-200"
+                    className="mt-2 px-6 py-2.5 bg-[#0B1F3A] border border-[#C9A24B]/40 hover:border-[#E9D49A] text-[#E9D49A] text-sm font-medium rounded-lg transition-colors"
                   >
                     Close
                   </button>
                 </div>
               ) : (
-                /* ── Form State ── */
                 <div>
-                  {/* Header */}
                   <div className="mb-4 pr-7">
-                    <p className="text-[#d4af37]/75 text-[11px] tracking-[0.2em] uppercase font-semibold mb-1">
-                      Pre-Launch Access
-                    </p>
+                    <div className="inline-flex items-center gap-1.5 text-[#E9D49A] text-[10px] tracking-[0.22em] uppercase font-bold mb-1">
+                      <Sparkles size={11} />
+                      Executive Pre-Launch Access
+                    </div>
                     <h2
                       id="waitlist-title"
-                      className="text-gold-metallic font-serif font-bold text-2xl leading-tight"
-                      style={{ fontFamily: "var(--font-serif)" }}
+                      className="gold-shimmer-text text-2xl leading-tight"
+                      style={{ fontFamily: "var(--font-display)" }}
                     >
                       Secure Your Early Access
                     </h2>
-                    <p className="text-slate-400 text-xs sm:text-sm mt-1.5 leading-relaxed">
-                      Join the waitlist for Realty Vision Mastery Academy and
-                      be first to access exclusive launch terms.
+                    <p className="text-slate-300 text-xs sm:text-sm mt-1 leading-relaxed">
+                      Join the Realty Vision Mastery Academy™ priority list for
+                      founding cohort invitations.
                     </p>
                   </div>
 
-                  {/* Form */}
                   <form onSubmit={handleSubmit} className="space-y-3" noValidate>
                     {/* Full Name */}
                     <div>
                       <label
                         htmlFor="fullName"
-                        className="block text-xs font-medium text-slate-400 mb-1.5 tracking-wider uppercase"
+                        className="block text-[11px] font-semibold text-slate-300 mb-1 tracking-wider uppercase"
                       >
-                        Full Name <span className="text-[#b91c1c]">*</span>
+                        Full Name <span className="text-[#dc2626]">*</span>
                       </label>
-                      <input
-                        id="fullName"
-                        name="fullName"
-                        type="text"
-                        required
-                        autoComplete="name"
-                        value={form.fullName}
-                        onChange={handleChange}
-                        placeholder="Your full name"
-                        className={[
-                          "w-full px-4 py-3 text-sm bg-[#1a202c] text-white",
-                          "border border-[#d4af37]/20 hover:border-[#d4af37]/40",
-                          "focus:border-[#d4af37]/70 focus:outline-none",
-                          "placeholder-slate-600 rounded-sm",
-                          "transition-colors duration-200",
-                        ].join(" ")}
-                      />
+                      <div className="relative">
+                        <User
+                          size={15}
+                          className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#C9A24B]"
+                        />
+                        <input
+                          id="fullName"
+                          name="fullName"
+                          type="text"
+                          required
+                          autoComplete="name"
+                          value={form.fullName}
+                          onChange={handleChange}
+                          placeholder="Your full name"
+                          className="w-full pl-10 pr-4 py-2.5 text-sm bg-[#0B1F3A]/80 text-white border border-[#C9A24B]/30 hover:border-[#C9A24B]/60 focus:border-[#E9D49A] focus:outline-none placeholder-slate-400 rounded-xl transition-colors"
+                        />
+                      </div>
                     </div>
 
                     {/* Email */}
                     <div>
                       <label
                         htmlFor="email"
-                        className="block text-xs font-medium text-slate-400 mb-1.5 tracking-wider uppercase"
+                        className="block text-[11px] font-semibold text-slate-300 mb-1 tracking-wider uppercase"
                       >
-                        Email Address <span className="text-[#b91c1c]">*</span>
+                        Email Address <span className="text-[#dc2626]">*</span>
                       </label>
-                      <input
-                        id="email"
-                        name="email"
-                        type="email"
-                        required
-                        autoComplete="email"
-                        value={form.email}
-                        onChange={handleChange}
-                        placeholder="you@example.com"
-                        className={[
-                          "w-full px-4 py-3 text-sm bg-[#1a202c] text-white",
-                          "border border-[#d4af37]/20 hover:border-[#d4af37]/40",
-                          "focus:border-[#d4af37]/70 focus:outline-none",
-                          "placeholder-slate-600 rounded-sm",
-                          "transition-colors duration-200",
-                        ].join(" ")}
-                      />
+                      <div className="relative">
+                        <Mail
+                          size={15}
+                          className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#C9A24B]"
+                        />
+                        <input
+                          id="email"
+                          name="email"
+                          type="email"
+                          required
+                          autoComplete="email"
+                          value={form.email}
+                          onChange={handleChange}
+                          placeholder="you@brokerage.com"
+                          className="w-full pl-10 pr-4 py-2.5 text-sm bg-[#0B1F3A]/80 text-white border border-[#C9A24B]/30 hover:border-[#C9A24B]/60 focus:border-[#E9D49A] focus:outline-none placeholder-slate-400 rounded-xl transition-colors"
+                        />
+                      </div>
                     </div>
 
                     {/* Phone */}
                     <div>
                       <label
                         htmlFor="phone"
-                        className="block text-xs font-medium text-slate-400 mb-1.5 tracking-wider uppercase"
+                        className="block text-[11px] font-semibold text-slate-300 mb-1 tracking-wider uppercase"
                       >
-                        Phone Number <span className="text-[#b91c1c]">*</span>
+                        Phone Number <span className="text-[#dc2626]">*</span>
                       </label>
-                      <input
-                        id="phone"
-                        name="phone"
-                        type="tel"
-                        required
-                        autoComplete="tel"
-                        value={form.phone}
-                        onChange={handleChange}
-                        placeholder="+1 (555) 000-0000"
-                        className={[
-                          "w-full px-4 py-3 text-sm bg-[#1a202c] text-white",
-                          "border border-[#d4af37]/20 hover:border-[#d4af37]/40",
-                          "focus:border-[#d4af37]/70 focus:outline-none",
-                          "placeholder-slate-600 rounded-sm",
-                          "transition-colors duration-200",
-                        ].join(" ")}
-                      />
+                      <div className="relative">
+                        <Phone
+                          size={15}
+                          className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#C9A24B]"
+                        />
+                        <input
+                          id="phone"
+                          name="phone"
+                          type="tel"
+                          required
+                          autoComplete="tel"
+                          value={form.phone}
+                          onChange={handleChange}
+                          placeholder="+1 (555) 000-0000"
+                          className="w-full pl-10 pr-4 py-2.5 text-sm bg-[#0B1F3A]/80 text-white border border-[#C9A24B]/30 hover:border-[#C9A24B]/60 focus:border-[#E9D49A] focus:outline-none placeholder-slate-400 rounded-xl transition-colors"
+                        />
+                      </div>
                     </div>
 
                     {/* Interest */}
                     <div>
                       <label
                         htmlFor="interest"
-                        className="block text-xs font-medium text-slate-400 mb-1.5 tracking-wider uppercase"
+                        className="block text-[11px] font-semibold text-slate-300 mb-1 tracking-wider uppercase"
                       >
-                        Primary Interest <span className="text-[#b91c1c]">*</span>
+                        Primary Interest <span className="text-[#dc2626]">*</span>
                       </label>
-                      <select
-                        id="interest"
-                        name="interest"
-                        required
-                        value={form.interest}
-                        onChange={handleChange}
-                        className={[
-                          "w-full px-4 py-3 text-sm bg-[#1a202c] text-white",
-                          "border border-[#d4af37]/20 hover:border-[#d4af37]/40",
-                          "focus:border-[#d4af37]/70 focus:outline-none",
-                          "rounded-sm transition-colors duration-200",
-                          "appearance-none cursor-pointer",
-                        ].join(" ")}
-                      >
-                        {INTEREST_OPTIONS.map((opt) => (
-                          <option key={opt.value} value={opt.value}>
-                            {opt.label}
-                          </option>
-                        ))}
-                      </select>
+                      <div className="relative">
+                        <Sparkles
+                          size={15}
+                          className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#C9A24B] pointer-events-none"
+                        />
+                        <select
+                          id="interest"
+                          name="interest"
+                          required
+                          value={form.interest}
+                          onChange={handleChange}
+                          className="w-full pl-10 pr-4 py-2.5 text-sm bg-[#0B1F3A]/80 text-white border border-[#C9A24B]/30 hover:border-[#C9A24B]/60 focus:border-[#E9D49A] focus:outline-none rounded-xl transition-colors cursor-pointer"
+                        >
+                          {INTEREST_OPTIONS.map((opt) => (
+                            <option key={opt.value} value={opt.value} className="bg-[#061226]">
+                              {opt.label}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
                     </div>
 
-                    {/* Error Message */}
                     {status === "error" && (
                       <p className="text-[#dc2626] text-xs">{errorMsg}</p>
                     )}
 
-                    {/* Submit */}
                     <button
                       type="submit"
                       disabled={status === "submitting"}
-                      className={[
-                        "w-full py-3.5 text-sm font-bold tracking-wider uppercase",
-                        "bg-gold-metallic text-[#0d1117]",
-                        "hover:opacity-90 active:opacity-80",
-                        "transition-all duration-200 rounded-sm",
-                        "shadow-[0_4px_20px_rgba(212,175,55,0.3)]",
-                        "hover:shadow-[0_6px_28px_rgba(212,175,55,0.45)]",
-                        "disabled:opacity-60 disabled:cursor-not-allowed",
-                        "flex items-center justify-center gap-2",
-                      ].join(" ")}
+                      className="w-full py-3.5 text-xs sm:text-sm font-bold tracking-wider uppercase btn-gold-shimmer rounded-xl shadow-[0_6px_28px_rgba(201,162,75,0.35)] disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                     >
                       {status === "submitting" ? (
                         <>
@@ -342,13 +324,15 @@ export default function WaitlistModal({ isOpen, onClose }: WaitlistModalProps) {
                           Submitting...
                         </>
                       ) : (
-                        "Reserve My Spot"
+                        <>
+                          Reserve My Spot
+                          <ArrowRight size={15} />
+                        </>
                       )}
                     </button>
 
-                    <p className="text-slate-600 text-[11px] text-center leading-relaxed">
-                      No spam, ever. Your information is confidential and secure.
-                      Unsubscribe at any time.
+                    <p className="text-slate-400 text-[11px] text-center leading-relaxed">
+                      Confidential &amp; secure. Unsubscribe at any time.
                     </p>
                   </form>
                 </div>

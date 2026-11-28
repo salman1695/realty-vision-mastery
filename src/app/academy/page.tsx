@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Play,
@@ -12,16 +13,65 @@ import {
   User,
   Users,
   RotateCcw,
-  Star,
   Sparkles,
+  Bot,
+  Award,
+  Layers,
+  Clock,
+  Target,
+  BarChart3,
+  Crown,
+  Video,
+  Zap,
+  Settings,
+  Cpu,
 } from "lucide-react";
+
+const CHAPTER_ICONS: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
+  target: Target,
+  chart: BarChart3,
+  crown: Crown,
+  video: Video,
+  zap: Zap,
+  settings: Settings,
+  cpu: Cpu,
+};
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import WaitlistModal from "@/components/ui/WaitlistModal";
 import IntroVideoModal from "@/components/ui/IntroVideoModal";
 import LuxuryBackdrop from "@/components/ui/LuxuryBackdrop";
+import MeetMoniqueSection from "@/components/sections/MeetMoniqueSection";
+import TestimonialsSection from "@/components/sections/TestimonialsSection";
 import { FadeInUp, StaggerContainer } from "@/components/ui/MotionWrapper";
 import { ACADEMY_MODULES, siteConfig } from "@/config/siteData";
+
+const LXP_FEATURES = [
+  {
+    icon: Bot,
+    title: "24/7 AI Realty Coach",
+    description:
+      "Instant strategic guidance trained on Monique Carter's 28+ years of executive real estate methodology.",
+  },
+  {
+    icon: Headphones,
+    title: "Audio-Enabled Lessons",
+    description:
+      "Listen on the road between showings with executive audio mode and 1x / 1.25x / 1.5x playback speeds.",
+  },
+  {
+    icon: Layers,
+    title: "Interactive Rubrics & Flipcards",
+    description:
+      "Reinforce key concepts with click-to-flip cards, quick knowledge checks, and self-assessment rubrics.",
+  },
+  {
+    icon: Award,
+    title: "Branded Completion Certificate",
+    description:
+      "Earn an official Realty Vision Mastery Academy™ certificate upon completing all 7 core modules.",
+  },
+];
 
 const AUDIENCE_SEGMENTS = [
   {
@@ -62,32 +112,11 @@ const AUDIENCE_SEGMENTS = [
   },
 ];
 
-const TESTIMONIALS = [
-  {
-    quote:
-      "Monique's profit model framework completely changed how I run my business. I stopped chasing every shiny object and focused on high-margin transactions.",
-    author: "Verified Member Story",
-    role: "Top-Producing Residential Agent",
-  },
-  {
-    quote:
-      "Having audio-enabled lessons and concrete action assignments after every module meant I could implement immediately between client appointments.",
-    author: "Verified Member Story",
-    role: "Managing Broker & Team Lead",
-  },
-  {
-    quote:
-      "The brand positioning module alone helped me win two luxury listings I would have lost six months ago. Worth every minute.",
-    author: "Verified Member Story",
-    role: "Luxury Market Specialist",
-  },
-];
-
 const FAQS = [
   {
     question: "How is Realty Vision Mastery Academy™ structured?",
     answer:
-      "The Academy is organized into 5 core executive modules—from Founder's Vision & Profit Modeling to Brand Messaging, Lead Conversion, and the Real Estate AI & Tech Stack. Every module includes audio-enabled lessons and practical action assignments.",
+      "The Academy is organized into 7 core executive modules—from Founder's Vision & Profit Modeling to Brand Messaging, GBP/YouTube/VSL, Pipeline Economics, Conversion Workflows, and the Real Estate AI & Tech Stack. Every module includes audio-enabled lessons and interactive knowledge checks.",
   },
   {
     question: "How much time do I need each week?",
@@ -99,12 +128,12 @@ const FAQS = [
     answer:
       siteConfig.launchMode === "waitlist"
         ? "We are currently in pre-launch priority waitlist mode. Joining the waitlist secures early access and founding member terms before public doors open."
-        : "Enrollment is currently open! Click Enroll Now to claim immediate access to the full 5-module curriculum.",
+        : "Enrollment is currently open! Click Enroll Now to claim immediate access to the full 7-module curriculum.",
   },
   {
-    question: "Do I need prior technical or AI experience for Module 5?",
+    question: "Do I need prior technical or AI experience for Module 7?",
     answer:
-      "Not at all. Module 5 walks you step by step through practical, agent-ready workflows without requiring coding or complex setup.",
+      "Not at all. Module 7 walks you step by step through practical, agent-ready workflows without requiring coding or complex setup.",
   },
 ];
 
@@ -146,7 +175,7 @@ export default function AcademyPage() {
                 <span className="text-white">Scale Your </span>
                 <span className="gold-shimmer-text">Results</span>
                 <span className="block text-white text-2xl sm:text-3xl lg:text-4xl normal-case mt-2 tracking-tight">
-                  The Complete 5-Module Executive Operating System
+                  The Complete 7-Chapter Executive Operating System
                 </span>
               </h1>
 
@@ -168,7 +197,7 @@ export default function AcademyPage() {
                   href="#syllabus"
                   className="inline-flex items-center gap-2 px-7 py-4 rounded border border-[#C9A24B]/45 bg-white/5 backdrop-blur-md text-[#E9D49A] font-semibold text-sm hover:border-[#E9D49A] hover:bg-white/10 transition-all duration-200"
                 >
-                  Inspect 5-Module Syllabus
+                  Inspect 7-Chapter Syllabus
                 </a>
               </div>
             </div>
@@ -206,7 +235,61 @@ export default function AcademyPage() {
         </section>
 
         {/* ════════════════════════════════════════════════════════════
-            5-MODULE SYLLABUS ACCORDION (MIST #F3F6FA)
+            INSIDE THE ACADEMY EXPERIENCE — LXP STRIP (CRISP WHITE #FFFFFF)
+        ════════════════════════════════════════════════════════════ */}
+        <section className="py-16 bg-white border-b border-[#DCE3EC]">
+          <div className="max-w-6xl mx-auto px-6 lg:px-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+              <div>
+                <p className="text-[#9A7A2E] text-xs tracking-[0.25em] uppercase font-bold mb-2">
+                  Inside the Academy Experience
+                </p>
+                <h2
+                  className="text-3xl sm:text-4xl text-[#12233D]"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  Built for{" "}
+                  <span className="gold-shimmer-text">Executive Execution</span>
+                </h2>
+              </div>
+
+              <Link
+                href="/portal"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded border border-[#C9A24B] bg-[#0B1F3A] hover:bg-[#12233D] text-[#E9D49A] text-xs font-bold uppercase tracking-wider transition-colors self-start md:self-auto"
+              >
+                Preview Student Portal →
+              </Link>
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {LXP_FEATURES.map((feat, idx) => {
+                const Icon = feat.icon;
+                return (
+                  <FadeInUp key={feat.title} delay={idx * 0.08}>
+                    <div className="relative rounded-xl border border-[#DCE3EC] bg-[#F3F6FA] hover:border-[#C9A24B]/60 hover:shadow-[0_12px_40px_-12px_rgba(201,162,75,0.25)] hover:-translate-y-0.5 p-6 h-full transition-all duration-300">
+                      <div className="absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-[#C9A24B]/50 to-transparent" />
+                      <div className="w-10 h-10 rounded-lg bg-[#0B1F3A] flex items-center justify-center mb-4">
+                        <Icon size={18} className="text-[#E9D49A]" />
+                      </div>
+                      <h3
+                        className="text-lg text-[#12233D] mb-2"
+                        style={{ fontFamily: "var(--font-display)" }}
+                      >
+                        {feat.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#4A5A70] leading-relaxed">
+                        {feat.description}
+                      </p>
+                    </div>
+                  </FadeInUp>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* ════════════════════════════════════════════════════════════
+            7-CHAPTER SYLLABUS ACCORDION (MIST #F3F6FA)
         ════════════════════════════════════════════════════════════ */}
         <section id="syllabus" className="py-20 bg-[#F3F6FA] border-b border-[#DCE3EC]">
           <div className="max-w-4xl mx-auto px-6 lg:px-8">
@@ -218,18 +301,19 @@ export default function AcademyPage() {
                 className="text-3xl sm:text-4xl lg:text-5xl text-[#12233D] mb-4"
                 style={{ fontFamily: "var(--font-display)" }}
               >
-                5 Core{" "}
-                <span className="gold-shimmer-text">Mastery Modules</span>
+                7 Core{" "}
+                <span className="gold-shimmer-text">Mastery Chapters</span>
               </h2>
               <p className="text-[#4A5A70] max-w-2xl mx-auto text-sm sm:text-base">
-                Expand any module below to inspect its lessons, audio format, and
-                practical action assignment deliverables.
+                Expand any chapter below to inspect its lessons, audio format,
+                and practical action assignment deliverables.
               </p>
             </FadeInUp>
 
             <div className="space-y-4">
               {ACADEMY_MODULES.map((mod) => {
                 const isOpen = openModuleId === mod.id;
+                const ChapterIcon = CHAPTER_ICONS[mod.icon] ?? Target;
                 return (
                   <div
                     key={mod.id}
@@ -246,20 +330,26 @@ export default function AcademyPage() {
                       className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left"
                     >
                       <div className="flex items-center gap-4 min-w-0">
-                        <span className="text-2xl sm:text-3xl flex-shrink-0">{mod.icon}</span>
+                        <div className="w-11 h-11 rounded-lg bg-[#0B1F3A] border border-[#C9A24B]/40 flex items-center justify-center flex-shrink-0">
+                          <ChapterIcon size={20} className="text-[#E9D49A]" />
+                        </div>
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2 mb-1">
                             <span className="text-[#9A7A2E] text-[10px] font-bold tracking-[0.22em] uppercase">
-                              Module 0{mod.id}
+                              Chapter 0{mod.id}
                             </span>
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F3F6FA] border border-[#DCE3EC] text-[#12233D] text-[10px] font-semibold">
-                              <Headphones size={10} className="text-[#9A7A2E]" />
-                              Audio-Enabled
-                            </span>
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-red-50 border border-red-200 text-[#b91c1c] text-[10px] font-semibold">
-                              <ClipboardCheck size={10} />
-                              Action Assignment
-                            </span>
+                            {mod.hasAudio && (
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F3F6FA] border border-[#DCE3EC] text-[#12233D] text-[10px] font-semibold">
+                                <Headphones size={10} className="text-[#9A7A2E]" />
+                                Audio-Enabled
+                              </span>
+                            )}
+                            {mod.hasAssignment && (
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-red-50 border border-red-200 text-[#b91c1c] text-[10px] font-semibold">
+                                <ClipboardCheck size={10} />
+                                Action Assignment
+                              </span>
+                            )}
                           </div>
                           <h3
                             className="text-[#12233D] text-lg sm:text-xl leading-snug"
@@ -295,23 +385,31 @@ export default function AcademyPage() {
                             <p className="text-[#4A5A70] text-sm leading-relaxed mb-5">
                               {mod.description}
                             </p>
-                            <ul className="grid sm:grid-cols-2 gap-2.5 mb-5">
-                              {mod.lessons.map((lesson) => (
+                            <ul className="space-y-2.5 mb-5">
+                              {mod.subLessons.map((sub) => (
                                 <li
-                                  key={lesson}
-                                  className="flex items-start gap-2.5 text-sm text-[#12233D]"
+                                  key={sub.id}
+                                  className="flex items-center justify-between gap-3 text-sm text-[#12233D] bg-[#F3F6FA] border border-[#DCE3EC] rounded-lg px-4 py-2.5"
                                 >
-                                  <CheckCircle2
-                                    size={15}
-                                    className="text-[#C9A24B] flex-shrink-0 mt-0.5"
-                                  />
-                                  <span>{lesson}</span>
+                                  <div className="flex items-center gap-2.5 min-w-0">
+                                    <CheckCircle2
+                                      size={15}
+                                      className="text-[#C9A24B] flex-shrink-0"
+                                    />
+                                    <span className="truncate font-medium">{sub.title}</span>
+                                  </div>
+                                  <span className="inline-flex items-center gap-1 text-xs text-[#4A5A70] flex-shrink-0">
+                                    <Clock size={12} className="text-[#9A7A2E]" />
+                                    {sub.duration}
+                                  </span>
                                 </li>
                               ))}
                             </ul>
                             <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#DCE3EC]">
                               <span className="text-xs text-[#4A5A70]">
-                                Included in full Academy curriculum · Zero external pricing inside
+                                {mod.hidePricing
+                                  ? "Educational technology curriculum · Zero external pricing inside"
+                                  : "Included in full Academy membership"}
                               </span>
                               <button
                                 onClick={() => setIsWaitlistOpen(true)}
@@ -388,52 +486,14 @@ export default function AcademyPage() {
         </section>
 
         {/* ════════════════════════════════════════════════════════════
-            TESTIMONIALS (DARK NAVY #0B1F3A)
+            MEET MONIQUE CARTER & VERIFIED CREDENTIALS (MIST)
         ════════════════════════════════════════════════════════════ */}
-        <section className="relative py-20 overflow-hidden">
-          <LuxuryBackdrop />
+        <MeetMoniqueSection surface="mist" />
 
-          <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-8">
-            <FadeInUp className="text-center mb-12">
-              <p className="text-[#E9D49A] text-xs tracking-[0.25em] uppercase font-bold mb-3">
-                Agent &amp; Broker Voices
-              </p>
-              <h2
-                className="text-3xl sm:text-4xl text-white"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                Leadership That{" "}
-                <span className="gold-shimmer-text">Transforms Careers</span>
-              </h2>
-            </FadeInUp>
-
-            <div className="grid gap-6 md:grid-cols-3">
-              {TESTIMONIALS.map((t, i) => (
-                <FadeInUp key={i} delay={i * 0.08}>
-                  <div className="rounded-xl bg-white/5 backdrop-blur-md border border-[#C9A24B]/30 p-7 h-full flex flex-col">
-                    <div className="flex gap-1 mb-4">
-                      {Array.from({ length: 5 }).map((_, starIdx) => (
-                        <Star
-                          key={starIdx}
-                          size={14}
-                          className="text-[#E9D49A]"
-                          fill="#E9D49A"
-                        />
-                      ))}
-                    </div>
-                    <p className="text-slate-200 text-sm leading-relaxed italic mb-6 flex-1">
-                      &ldquo;{t.quote}&rdquo;
-                    </p>
-                    <div className="pt-4 border-t border-[#C9A24B]/20">
-                      <div className="text-white font-semibold text-sm">{t.author}</div>
-                      <div className="text-[#E9D49A]/80 text-xs">{t.role}</div>
-                    </div>
-                  </div>
-                </FadeInUp>
-              ))}
-            </div>
-          </div>
-        </section>
+        {/* ════════════════════════════════════════════════════════════
+            VERIFIED CLIENT TESTIMONIALS (DARK NAVY)
+        ════════════════════════════════════════════════════════════ */}
+        <TestimonialsSection />
 
         {/* ════════════════════════════════════════════════════════════
             FAQ ACCORDION (MIST #F3F6FA)

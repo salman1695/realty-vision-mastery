@@ -20,6 +20,8 @@ import Footer from "@/components/layout/Footer";
 import WaitlistModal from "@/components/ui/WaitlistModal";
 import IntroVideoModal from "@/components/ui/IntroVideoModal";
 import LuxuryBackdrop from "@/components/ui/LuxuryBackdrop";
+import MeetMoniqueSection from "@/components/sections/MeetMoniqueSection";
+import TestimonialsSection from "@/components/sections/TestimonialsSection";
 import { FadeInUp, StaggerContainer } from "@/components/ui/MotionWrapper";
 import { VERIFIED_STATS } from "@/config/siteData";
 
@@ -71,7 +73,7 @@ function PillarCard({
 }) {
   return (
     <FadeInUp delay={delay}>
-      <div className="relative rounded-xl bg-white border border-[#DCE3EC] hover:border-[#C9A24B] shadow-sm hover:shadow-[0_18px_45px_rgba(11,31,58,0.08)] hover:-translate-y-1 transition-all duration-300 p-8 h-full flex flex-col">
+      <div className="relative rounded-xl bg-white border border-[#DCE3EC] hover:border-[#C9A24B]/60 shadow-sm hover:shadow-[0_12px_40px_-12px_rgba(201,162,75,0.25)] hover:-translate-y-1 transition-all duration-300 p-8 h-full flex flex-col">
         <div className="absolute top-0 left-8 right-8 h-[2px] bg-gradient-to-r from-transparent via-[#C9A24B] to-transparent" />
         <div className="mb-5">
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-[#F3F6FA] border border-[#DCE3EC]">
@@ -283,11 +285,14 @@ export default function HomePage() {
                 style={{ fontFamily: "var(--font-display)" }}
               >
                 Three Pillars of{" "}
-                <span className="gold-shimmer-text">Mastery</span>
+                <span className="text-gold-metallic">Mastery</span>
               </h2>
-              <p className="text-[#4A5A70] text-base max-w-xl mx-auto leading-relaxed">
-                An integrated education ecosystem designed to elevate every
-                dimension of your real estate career — from mindset to market dominance.
+              <p className="text-[#4A5A70] text-base sm:text-lg font-medium max-w-2xl mx-auto leading-relaxed">
+                An integrated executive education ecosystem built to elevate{" "}
+                <span className="text-gold-metallic font-bold">
+                  strategy, systems, and market authority
+                </span>
+                .
               </p>
             </FadeInUp>
 
@@ -296,7 +301,7 @@ export default function HomePage() {
                 icon={BookOpen}
                 title="Mastery Academy"
                 subtitle="Executive Education"
-                description="Five core modules built on 28+ years of field-tested real estate leadership. From profit modeling to brand authority — the complete operating system for elite agents."
+                description="Seven core chapters built on 30+ years of field-tested real estate leadership—from profit modeling to brand authority."
                 href="/academy"
                 delay={0}
               />
@@ -304,7 +309,7 @@ export default function HomePage() {
                 icon={Users}
                 title="Courses & Team Coaching"
                 subtitle="Skill Building"
-                description="Targeted individual courses and live group coaching sessions that develop specific high-value skills — lead conversion, luxury positioning, negotiation mastery, and more."
+                description="Targeted individual courses and live coaching that sharpen lead conversion, luxury positioning, and negotiation mastery."
                 href="/courses"
                 delay={0.1}
               />
@@ -312,7 +317,7 @@ export default function HomePage() {
                 icon={Cpu}
                 title="AI & Technology Stack"
                 subtitle="Future-Proof Tools"
-                description="The curated toolkit of AI-powered platforms, CRM automation, and digital marketing systems that eliminate busywork and multiply your production capacity."
+                description="Curated AI platforms, CRM automation, and digital marketing systems that eliminate busywork and multiply production."
                 href="/technology"
                 delay={0.2}
               />
@@ -321,7 +326,17 @@ export default function HomePage() {
         </section>
 
         {/* ════════════════════════════════════════════════════════════
-            § 4 — LEAD MAGNET BANNER (DARK NAVY #061226 -> #0B1F3A)
+            § 4 — MEET MONIQUE CARTER & VERIFIED CREDENTIALS (WHITE)
+        ════════════════════════════════════════════════════════════ */}
+        <MeetMoniqueSection surface="white" />
+
+        {/* ════════════════════════════════════════════════════════════
+            § 5 — VERIFIED CLIENT TESTIMONIALS (DARK NAVY)
+        ════════════════════════════════════════════════════════════ */}
+        <TestimonialsSection />
+
+        {/* ════════════════════════════════════════════════════════════
+            § 6 — LEAD MAGNET BANNER (DARK NAVY #061226 -> #0B1F3A)
         ════════════════════════════════════════════════════════════ */}
         <section className="relative py-20 overflow-hidden">
           <LuxuryBackdrop />
