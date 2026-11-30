@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Realty Vision Mastery Academy™ | Monique Carter</title>
+  <style>
+    :root {
+      --navy-deep: #061324;
+      --navy: #081a30;
+      --navy-card: #0e2440;
+      --gold: #d9b675;
+      --gold-mid: #c6a46b;
+      --gold-light: #f2d49a;
+      --ivory: #f8f3e8;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--navy-deep);
+      color: var(--ivory);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+    h1, h2, h3, h4, .serif { font-family: Georgia, "Times New Roman", serif; margin-top: 0; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .gold-text {
+      background: linear-gradient(135deg, #f2d49a 0%, #d9b675 55%, #c6a46b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .btn-gold {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 15px 28px; border-radius: 18px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, #f2d49a 0%, #d9b675 55%, #c6a46b 100%);
+      color: #061324; font-weight: 700; font-size: 16px;
+    }
+    .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 26px; border-radius: 18px; cursor: pointer;
+      background: transparent; border: 1px solid rgba(217, 182, 117, 0.55);
+      color: var(--gold-light); font-weight: 600; font-size: 16px;
+    }
+    .btn-navy {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 15px 30px; border-radius: 18px; border: none; cursor: pointer;
+      background: #061324; color: #f2d49a; font-weight: 600; font-size: 16px;
+    }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(6, 19, 36, 0.95); backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(217, 182, 117, 0.25);
+    }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; max-width: 1200px; margin: 0 auto; }
+    .nav-links { display: flex; gap: 24px; font-size: 14px; }
+    .grid-2 { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .card {
+      background: var(--navy-card); border: 1px solid rgba(217, 182, 117, 0.3);
+      border-radius: 20px; padding: 26px;
+    }
+    .ivory-section { background: var(--ivory); color: var(--navy-deep); padding: 76px 0; }
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 100;
+      background: rgba(6, 19, 36, 0.82); backdrop-filter: blur(4px);
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      position: relative; width: 100%; max-width: 500px;
+      background: var(--navy); border: 1px solid rgba(217, 182, 117, 0.55);
+      border-radius: 22px; padding: 32px; color: var(--ivory);
+    }
+    .modal-input {
+      width: 100%; padding: 12px 16px; border-radius: 16px;
+      background: var(--navy-deep); border: 1px solid rgba(198, 164, 107, 0.45);
+      color: #fff; font-size: 15px; margin-bottom: 14px;
+    }
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="#home" class="serif gold-text" style="font-size:20px;font-weight:700;">RVM · Realty Vision Mastery Academy™</a>
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#paths">The Academy</a>
+        <a href="#paths">Individual Classes</a>
+        <a href="#advantage">Private Coaching</a>
+        <a href="#enrollment">Free Resources</a>
+      </nav>
+      <button class="btn-outline" style="padding:10px 18px;font-size:14px;" data-ghl="studentLoginUrl" data-modal="login">Student Login</button>
+    </div>
+  </header>
+
+  <section id="home" style="padding:72px 0;background:linear-gradient(135deg,#061324,#081a30,#0e2440);">
+    <div class="container grid-2">
+      <div>
+        <p style="color:#d9b675;font-size:13px;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;">Realty Vision Mastery Academy™</p>
+        <h1 style="font-size:52px;line-height:1.12;margin-bottom:16px;">Think Like a CEO.<br/>Build Like a CEO.<br/><span class="gold-text">Lead Like a CEO.</span></h1>
+        <p class="serif" style="color:#f2d49a;font-size:22px;margin-bottom:14px;">The Premier Business Academy for Real Estate Professionals</p>
+        <p style="opacity:0.88;margin-bottom:28px;">Move beyond unpredictable transactions. Master financial discipline, brand authority, scalable systems, and practical AI workflows built over 30+ years in real estate.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;">
+          <a href="#paths" class="btn-gold">Discover Your Path to Mastery ›</a>
+          <button class="btn-outline" data-ghl="waitlistUrl" data-modal="waitlist">Request Priority Access</button>
+        </div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden;border-radius:22px;">
+        <img src="/assets/monique-carter.png" alt="Monique Carter — Founder & CEO" style="width:100%;display:block;object-fit:cover;" />
+        <div style="padding:16px 22px;background:#061324;border-top:1px solid rgba(217,182,117,0.3);">
+          <div class="serif gold-text" style="font-size:18px;font-weight:700;">Monique Carter</div>
+          <div style="font-size:12px;letter-spacing:0.15em;text-transform:uppercase;opacity:0.75;">Founder &amp; CEO</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" style="padding:64px 0;background:#081a30;">
+    <div class="container">
+      <div class="grid-4" style="margin-bottom:36px;">
+        <div class="card" style="text-align:center;"><div class="serif gold-text" style="font-size:38px;font-weight:700;">30+</div><div>Years of Real Estate Experience</div></div>
+        <div class="card" style="text-align:center;"><div class="serif gold-text" style="font-size:38px;font-weight:700;">3,800+</div><div>Homes Sold Throughout Career</div></div>
+        <div class="card" style="text-align:center;"><div class="serif gold-text" style="font-size:38px;font-weight:700;">24+</div><div>Years of Brokerage Experience</div></div>
+        <div class="card" style="text-align:center;"><div class="serif gold-text" style="font-size:38px;font-weight:700;">2024</div><div>BBB Torch Award Winner</div></div>
+      </div>
+      <div class="grid-3">
+        <div class="card"><h4 style="color:#f2d49a;letter-spacing:0.15em;">PROVEN STRATEGIES</h4><p>Battle-tested listing, buyer, and pricing frameworks forged across three decades.</p></div>
+        <div class="card"><h4 style="color:#f2d49a;letter-spacing:0.15em;">SCALABLE SYSTEMS</h4><p>Repeatable financial and operational architectures for predictable growth.</p></div>
+        <div class="card"><h4 style="color:#f2d49a;letter-spacing:0.15em;">LEADERSHIP &amp; AI</h4><p>Executive leadership paired with practical AI productivity tools.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="journey" style="padding:72px 0;background:#061324;">
+    <div class="container">
+      <h2 style="text-align:center;font-size:40px;margin-bottom:36px;">Your 8-Step Journey to <span class="gold-text">Real Estate Mastery</span></h2>
+      <div class="grid-4">
+        <div class="card"><div class="serif gold-text" style="font-size:24px;font-weight:700;">01</div><h3>Build Your Business Foundation</h3></div>
+        <div class="card"><div class="serif gold-text" style="font-size:24px;font-weight:700;">02</div><h3>Define Your Market Position</h3></div>
+        <div class="card"><div class="serif gold-text" style="font-size:24px;font-weight:700;">03</div><h3>Engineer Your Profit Model</h3></div>
+        <div class="card"><div class="serif gold-text" style="font-size:24px;font-weight:700;">04</div><h3>Establish Brand Authority</h3></div>
+        <div class="card"><div class="serif gold-text" style="font-size:24px;font-weight:700;">05</div><h3>Build Your Lead Pipeline</h3></div>
+        <div class="card"><div class="serif gold-text" style="font-size:24px;font-weight:700;">06</div><h3>Master Client Conversion</h3></div>
+        <div class="card"><div class="serif gold-text" style="font-size:24px;font-weight:700;">07</div><h3>Integrate Scalable Systems &amp; AI</h3></div>
+        <div class="card"><div class="serif gold-text" style="font-size:24px;font-weight:700;">08</div><h3>Become an Industry Leader</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="advantage" class="ivory-section">
+    <div class="container">
+      <h2 style="text-align:center;font-size:40px;margin-bottom:36px;">The Executive Advantage</h2>
+      <div class="grid-3" style="grid-template-columns:repeat(2,1fr);margin-bottom:36px;">
+        <div style="background:#fff;border:1px solid rgba(198,164,107,0.45);border-radius:22px;padding:32px;">
+          <p style="color:#9a7a2e;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.15em;">Pillar I: Practical AI Integration</p>
+          <h3>Your Real Estate AI Productivity Partner</h3>
+          <ul>
+            <li>Instant speed-to-lead follow-up</li>
+            <li>Automated appointment scheduling</li>
+            <li>AI-assisted listing &amp; client communication</li>
+            <li>Plain-English workflows for non-technical agents</li>
+          </ul>
+        </div>
+        <div style="background:#061324;color:#f8f3e8;border:1px solid rgba(217,182,117,0.45);border-radius:22px;padding:32px;">
+          <p style="color:#d9b675;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.15em;">Pillar II: High-Touch Mentorship</p>
+          <h3>Private 1-on-1 &amp; Executive Coaching</h3>
+          <ul>
+            <li>Direct counsel from a 30+ year veteran</li>
+            <li>Customized profit modeling &amp; 90-day milestones</li>
+            <li>Accountability for top agents &amp; brokers</li>
+            <li>Confidential market-specific advisory</li>
+          </ul>
+        </div>
+      </div>
+      <div style="text-align:center;">
+        <button class="btn-navy" data-ghl="coachingCalendarUrl" data-modal="coaching">Request Priority Access &amp; Coaching Details →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="paths" style="padding:72px 0;background:#081a30;">
+    <div class="container">
+      <h2 style="text-align:center;font-size:40px;margin-bottom:36px;">Choose Your <span class="gold-text">Path to Mastery</span></h2>
+      <div class="grid-3">
+        <div class="card"><h3>The Complete Realty Vision Mastery Academy™</h3><p>Our flagship executive curriculum from foundation to scalable AI.</p><button class="btn-gold" style="width:100%;" data-ghl="waitlistUrl" data-modal="waitlist">Request Priority Access</button></div>
+        <div class="card"><h3>Individual Professional Development Classes</h3><p>Focused standalone classes and CE modules on your schedule.</p><button class="btn-gold" style="width:100%;" data-ghl="classesUrl" data-modal="classes">Explore Individual Classes</button></div>
+        <div class="card"><h3>Private Business Coaching</h3><p>High-touch 1-on-1 executive mentorship tailored to your goals.</p><button class="btn-gold" style="width:100%;" data-ghl="coachingCalendarUrl" data-modal="coaching">Apply for Private Coaching</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials" style="padding:72px 0;background:#061324;">
+    <div class="container">
+      <h2 style="font-size:38px;margin-bottom:28px;">Client &amp; Industry <span class="gold-text">Testimonials</span></h2>
+      <div class="grid-3" id="testimonial-track">
+        <div class="card"><p><em>"I am thrilled to share my exceptional experience working with Carter and Associates, specifically with Monique Carter. From the very first interaction, her leadership and professionalism stood out."</em></p><strong class="gold-text">Funni Jones &amp; Associates</strong></div>
+        <div class="card"><p><em>"Monique has a special gift and accepts an assignment for her clients that extends far beyond the transaction. Her professionalism and dedication are unmatched."</em></p><strong class="gold-text">Robin Knazze</strong></div>
+        <div class="card"><p><em>"I highly recommend working with Monique Carter &amp; Associates. The team is proficient, professional, and delivers extraordinary communication."</em></p><strong class="gold-text">Nita G</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="enrollment" style="padding:56px 0;background:#081a30;text-align:center;">
+    <div class="container card" style="max-width:860px;padding:44px;">
+      <h2 style="font-size:36px;">Priority Enrollment Now Open</h2>
+      <p>Cohort seating is intentionally limited. Request priority access or access complimentary executive resources.</p>
+      <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:20px;">
+        <button class="btn-gold" data-ghl="waitlistUrl" data-modal="waitlist">Request Priority Access</button>
+        <button class="btn-outline" data-ghl="resourcesUrl" data-modal="resources">Free Resources</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="founder" style="padding:72px 0;background:#061324;">
+    <div class="container">
+      <h2 style="text-align:center;font-size:38px;margin-bottom:32px;">Founder Recognition &amp; <span class="gold-text">Credentials</span></h2>
+      <div class="grid-3">
+        <div class="card"><h3>Former REALTOR® Board Director</h3></div>
+        <div class="card"><h3>Certified HUD Instructor</h3></div>
+        <div class="card"><h3>Continuing Education Instructor</h3></div>
+        <div class="card"><h3>18 Years of Corporate Leadership</h3></div>
+        <div class="card"><h3>ABR®, SRS, SFR®, RENE, LHC</h3></div>
+        <div class="card"><h3>2024 BBB Torch Award Recognition</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ivory-section" style="text-align:center;">
+    <div class="container" style="max-width:800px;">
+      <h2 style="font-size:42px;">Build the Vision. Lead the Business. Create the Legacy.</h2>
+      <button class="btn-navy" data-ghl="waitlistUrl" data-modal="waitlist">Request Priority Access</button>
+    </div>
+  </section>
+
+  <footer style="background:#061324;border-top:1px solid rgba(217,182,117,0.25);padding:40px 0;">
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;">
+      <div>© 2026 Realty Vision Mastery Academy™. All Rights Reserved.</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn-outline" style="padding:8px 14px;font-size:13px;" data-social="facebook" data-modal="social">Facebook</button>
+        <button class="btn-outline" style="padding:8px 14px;font-size:13px;" data-social="instagram" data-modal="social">Instagram</button>
+        <button class="btn-outline" style="padding:8px 14px;font-size:13px;" data-social="linkedin" data-modal="social">LinkedIn</button>
+        <button class="btn-outline" style="padding:8px 14px;font-size:13px;" data-social="youtube" data-modal="social">YouTube</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Executive Modal -->
+  <div class="modal-backdrop" id="ghl-modal">
+    <div class="modal-box">
+      <button id="modal-close" style="position:absolute;top:14px;right:16px;background:none;border:none;color:#f2d49a;font-size:22px;cursor:pointer;">×</button>
+      <h3 id="modal-title" style="font-size:26px;color:#f2d49a;margin-bottom:8px;">Request Priority Access</h3>
+      <p id="modal-sub" style="font-size:15px;opacity:0.85;margin-bottom:18px;">Enter your details below and our executive team will follow up.</p>
+      <form id="modal-form">
+        <input class="modal-input" id="m-name" type="text" placeholder="Full Name *" required />
+        <input class="modal-input" id="m-email" type="email" placeholder="Email Address *" required />
+        <input class="modal-input" id="m-phone" type="tel" placeholder="Phone Number (Optional)" />
+        <p id="modal-err" style="color:#fca5a5;font-size:13px;display:none;"></p>
+        <button type="submit" class="btn-gold" style="width:100%;">Submit Request</button>
+      </form>
+      <div id="modal-ok" style="display:none;text-align:center;padding:18px 0;">
+        <h4 class="gold-text" style="font-size:24px;">Request Received</h4>
+        <p>Thank you. Our executive team will follow up shortly.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GHL_CONFIG = {
+      waitlistUrl: "",
+      classesUrl: "",
+      coachingCalendarUrl: "",
+      resourcesUrl: "",
+      studentLoginUrl: "",
+      social: {
+        facebook: "",
+        instagram: "",
+        linkedin: "",
+        youtube: ""
+      }
+    };
+
+    const modalEl = document.getElementById("ghl-modal");
+    const formEl = document.getElementById("modal-form");
+    const okEl = document.getElementById("modal-ok");
+    const errEl = document.getElementById("modal-err");
+
+    function openModal(title) {
+      document.getElementById("modal-title").textContent = title;
+      formEl.style.display = "block";
+      okEl.style.display = "none";
+      errEl.style.display = "none";
+      modalEl.classList.add("open");
+    }
+
+    document.querySelectorAll("[data-ghl]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-ghl");
+        const url = (GHL_CONFIG[key] || "").trim();
+        if (url) { window.open(url, "_blank", "noopener,noreferrer"); return; }
+        openModal(btn.textContent.trim());
+      });
+    });
+
+    document.querySelectorAll("[data-social]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-social");
+        const url = (GHL_CONFIG.social[key] || "").trim();
+        if (url) { window.open(url, "_blank", "noopener,noreferrer"); return; }
+        openModal(btn.textContent.trim() + " — Official Channel");
+      });
+    });
+
+    document.getElementById("modal-close").addEventListener("click", () => modalEl.classList.remove("open"));
+    modalEl.addEventListener("click", (e) => { if (e.target === modalEl) modalEl.classList.remove("open"); });
+
+    formEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("m-name").value.trim();
+      const email = document.getElementById("m-email").value.trim();
+      if (!name || !email.includes("@")) {
+        errEl.textContent = "Please enter your full name and a valid email address.";
+        errEl.style.display = "block";
+        return;
+      }
+      formEl.style.display = "none";
+      okEl.style.display = "block";
+    });
+  </script>
+</body>
+</html>

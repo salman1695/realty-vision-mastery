@@ -1,27 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  /* ── Executive Navy & Champagne Gold Palette ── */
-  --color-navy: #0B1F3A;
-  --color-deep: #061226;
-  --color-ink: #12233D;
-  --color-mist: #F3F6FA;
-  --color-slate-muted: #4A5A70;
-  --color-line: #DCE3EC;
-  --color-gold: #C9A24B;
-  --color-gold-light: #E9D49A;
-  --color-gold-dark: #9A7A2E;
-  --color-crimson: #b91c1c;
-  --color-crimson-bright: #dc2626;
+  /* ── Executive Deep Navy, Champagne Gold & Warm Ivory Palette ── */
+  --color-navy-deep: #061324;
+  --color-navy: #081a30;
+  --color-navy-card: #0e2440;
+  --color-gold: #d9b675;
+  --color-gold-mid: #c6a46b;
+  --color-gold-light: #f2d49a;
+  --color-ivory: #f8f3e8;
 
-  /* ── Typography Tokens ── */
-  --font-display: var(--font-display), Georgia, "Times New Roman", serif;
-  --font-body: var(--font-body), system-ui, -apple-system, sans-serif;
-  --font-serif: var(--font-display), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-body), system-ui, -apple-system, sans-serif;
+  /* ── Typography ── */
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-sans-body), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-/* ── Base Styles ── */
 *,
 *::before,
 *::after {
@@ -35,93 +28,34 @@ html {
 }
 
 body {
-  background-color: var(--color-deep);
-  color: #f8fafc;
-  font-family: var(--font-body);
-  line-height: 1.6;
+  background-color: #061324;
+  color: #f8f3e8;
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.65;
   min-height: 100vh;
 }
 
 h1,
 h2,
-h3 {
-  font-family: var(--font-display);
+h3,
+h4 {
+  font-family: Georgia, "Times New Roman", serif;
 }
 
-/* ── Animated Gold Shimmer Text (7s linear sheen) ── */
-@keyframes gold-shimmer {
-  0% {
-    background-position: 0% 50%;
-  }
-  100% {
-    background-position: 200% 50%;
-  }
-}
-
-.gold-shimmer-text {
-  background: linear-gradient(
-    90deg,
-    #9A7A2E 0%,
-    #E9D49A 35%,
-    #C9A24B 65%,
-    #9A7A2E 100%
-  );
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  animation: gold-shimmer 7s linear infinite;
-}
-
-/* ── Shimmering Gold Button ── */
-.btn-gold-shimmer {
-  background: linear-gradient(110deg, #B88E34 0%, #E9D49A 50%, #B88E34 100%);
-  background-size: 200% auto;
-  color: #061226;
-  transition: background-position 0.45s ease, transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.btn-gold-shimmer:hover {
-  background-position: right center;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(201, 162, 75, 0.35);
-}
-
-/* ── Metallic Gold Utilities ── */
-.text-gold-metallic {
-  background: linear-gradient(135deg, #E9D49A 0%, #C9A24B 52%, #9A7A2E 100%);
+.text-champagne {
+  background: linear-gradient(135deg, #f2d49a 0%, #d9b675 55%, #c6a46b 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
 }
 
-.bg-gold-metallic {
-  background: linear-gradient(135deg, #E9D49A 0%, #C9A24B 52%, #9A7A2E 100%);
+.bg-champagne {
+  background: linear-gradient(135deg, #f2d49a 0%, #d9b675 55%, #c6a46b 100%);
 }
 
-/* ── Selection ── */
 ::selection {
-  background-color: var(--color-gold);
-  color: var(--color-deep);
-}
-
-/* ── Scrollbar ── */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: var(--color-deep);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--color-gold);
-  border-radius: 3px;
-}
-
-/* ── Focus Styles ── */
-:focus-visible {
-  outline: 2px solid var(--color-gold);
-  outline-offset: 2px;
-  border-radius: 2px;
+  background-color: #d9b675;
+  color: #061324;
 }
