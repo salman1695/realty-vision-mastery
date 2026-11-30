@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  /* ── Executive Deep Navy, Champagne Gold & Warm Ivory Palette ── */
+  /* ── Executive Royal Blue, Burnished Gold & Crisp White Palette ── */
   --color-navy-deep: #061324;
   --color-navy: #081a30;
   --color-navy-card: #0e2440;
@@ -29,7 +29,7 @@ html {
 
 body {
   background-color: #061324;
-  color: #f8f3e8;
+  color: #ffffff;
   font-family: var(--font-sans);
   font-size: 17px;
   line-height: 1.65;
@@ -44,7 +44,7 @@ h4 {
 }
 
 .text-champagne {
-  background: linear-gradient(135deg, #f2d49a 0%, #d9b675 55%, #c6a46b 100%);
+  background: linear-gradient(135deg, #eccb7c 0%, #d4a64a 55%, #b8882e 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -52,7 +52,7 @@ h4 {
 }
 
 .bg-champagne {
-  background: linear-gradient(135deg, #f2d49a 0%, #d9b675 55%, #c6a46b 100%);
+  background: linear-gradient(135deg, #e2be6c 0%, #c89b3c 55%, #b38328 100%);
 }
 
 ::selection {
