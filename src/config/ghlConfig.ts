@@ -5,10 +5,10 @@
  * built-in rounded executive modal instead.
  */
 export const GHL_CONFIG = {
-  waitlistUrl: "",
+  waitlistUrl: "https://api.leadconnectorhq.com/widget/form/A8C8sizbmLUDVtftT7lj",
   classesUrl: "",
-  coachingCalendarUrl: "",
-  resourcesUrl: "",
+  coachingCalendarUrl: "https://api.leadconnectorhq.com/widget/booking/CoGzMGjYiloAvwsmUMS2",
+  resourcesUrl: "https://api.leadconnectorhq.com/widget/form/aTqaYlW9c6Zj4VoDdQQ9",
   studentLoginUrl: "",
   social: {
     facebook: "",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useScroll, useSpring } from "framer-motion";
 import {
@@ -35,7 +35,6 @@ const NAV_ITEMS = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "The Academy", href: "#paths" },
-  { label: "Individual Classes", href: "#paths" },
   { label: "Private Coaching", href: "#advantage" },
   { label: "Free Resources", href: "#resources" },
   { label: "Contact", href: "#contact" },
@@ -112,9 +111,68 @@ const EASE_LUXURY = [0.22, 1, 0.36, 1] as const;
 
 export default function HomePage() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeNav, setActiveNav] = useState("Home");
+  const scrollLockUntilRef = useRef(0);
   const [activeModal, setActiveModal] = useState<ModalContext | null>(null);
   const [reviewIndex, setReviewIndex] = useState(0);
+  const [reviewsPaused, setReviewsPaused] = useState(false);
   const reviewsTrackRef = useRef<HTMLDivElement>(null);
+
+  const handleNavClick = (label: string) => {
+    setActiveNav(label);
+    scrollLockUntilRef.current = Date.now() + 850;
+  };
+
+  useEffect(() => {
+    const sections: Array<{ id: string; label: string }> = [
+      { id: "home", label: "Home" },
+      { id: "about", label: "About" },
+      { id: "paths", label: "The Academy" },
+      { id: "advantage", label: "Private Coaching" },
+      { id: "resources", label: "Free Resources" },
+      { id: "contact", label: "Contact" },
+    ];
+    const handleScroll = () => {
+      if (Date.now() < scrollLockUntilRef.current) return;
+      if (window.scrollY < 80) {
+        setActiveNav("Home");
+        return;
+      }
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 60
+      ) {
+        setActiveNav("Contact");
+        return;
+      }
+      let current = "Home";
+      for (const sec of sections) {
+        const el = document.getElementById(sec.id);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 160) {
+            current = sec.label;
+          }
+        }
+      }
+      setActiveNav(current);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const scrollToReview = (nextIdx: number) => {
+    setReviewIndex(nextIdx);
+    const track = reviewsTrackRef.current;
+    if (track && track.children[nextIdx]) {
+      const target = track.children[nextIdx] as HTMLElement;
+      track.scrollTo({
+        left: target.offsetLeft - track.offsetLeft,
+        behavior: "smooth",
+      });
+    }
+  };
 
   const scrollReviews = (direction: "prev" | "next") => {
     const nextIdx =
@@ -125,24 +183,27 @@ export default function HomePage() {
         : reviewIndex === TESTIMONIALS.length - 1
         ? 0
         : reviewIndex + 1;
-    setReviewIndex(nextIdx);
-    const track = reviewsTrackRef.current;
-    if (track) {
-      const cardWidth = track.firstElementChild
-        ? (track.firstElementChild as HTMLElement).offsetWidth + 24
-        : 380;
-      track.scrollTo({
-        left: nextIdx * cardWidth,
-        behavior: "smooth",
-      });
-    }
+    scrollToReview(nextIdx);
   };
 
-  // Inline Vision Gap Guide form state
-  const [guideName, setGuideName] = useState("");
-  const [guideEmail, setGuideEmail] = useState("");
-  const [guideError, setGuideError] = useState("");
-  const [guideSent, setGuideSent] = useState(false);
+  useEffect(() => {
+    if (reviewsPaused) return;
+    const timer = window.setInterval(() => {
+      setReviewIndex((prev) => {
+        const nextIdx = prev === TESTIMONIALS.length - 1 ? 0 : prev + 1;
+        const track = reviewsTrackRef.current;
+        if (track && track.children[nextIdx]) {
+          const target = track.children[nextIdx] as HTMLElement;
+          track.scrollTo({
+            left: target.offsetLeft - track.offsetLeft,
+            behavior: "smooth",
+          });
+        }
+        return nextIdx;
+      });
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [reviewsPaused]);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -160,30 +221,6 @@ export default function HomePage() {
     setActiveModal(MODAL_PRESETS[purpose]);
   };
 
-  const triggerGuideDownload = () => {
-    const link = document.createElement("a");
-    link.href = "/assets/The-Vision-Gap-Executive-Guide.pdf";
-    link.download = "The-Vision-Gap-Executive-Guide.pdf";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
-  const handleGuideSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (GHL_CONFIG.resourcesUrl.trim()) {
-      window.open(GHL_CONFIG.resourcesUrl.trim(), "_blank", "noopener,noreferrer");
-      return;
-    }
-    if (!guideName.trim() || !guideEmail.trim() || !guideEmail.includes("@")) {
-      setGuideError("Please enter your full name and a valid email address.");
-      return;
-    }
-    setGuideError("");
-    setGuideSent(true);
-    triggerGuideDownload();
-  };
-
   return (
     <>
       <ExecutiveModal modal={activeModal} onClose={() => setActiveModal(null)} />
@@ -199,78 +236,140 @@ export default function HomePage() {
           STICKY HEADER
       ════════════════════════════════════════════════════════════ */}
       <header className="sticky top-0 z-50 bg-[#061324]/95 backdrop-blur-md border-b border-[#d9b675]/30">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-3.5 flex items-center justify-between gap-4">
-          <a href="#home" className="flex items-center gap-3 flex-shrink-0">
-            <div className="w-10 h-10 rounded-[14px] border border-[#d9b675]/60 bg-[#0e2440] flex items-center justify-center">
-              <span className="text-champagne font-serif font-bold text-sm tracking-wider">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-3 flex items-center justify-between gap-4">
+          <a href="#home" className="flex items-center gap-3 flex-shrink-0" aria-label="Realty Vision Mastery Academy Home">
+            <div className="flex flex-col items-center leading-none">
+              <svg
+                className="w-10 h-3 text-[#d9b675] -mb-0.5"
+                viewBox="0 0 64 18"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 15L26 3L48 15"
+                  stroke="currentColor"
+                  strokeWidth="2.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M36 9L46 4L58 11"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span className="text-champagne font-serif font-bold text-lg tracking-wider leading-none">
                 RVM
               </span>
             </div>
+            <div className="w-px h-8 bg-[#d9b675]/60" aria-hidden="true" />
             <div className="leading-tight">
-              <div className="text-champagne font-serif text-base sm:text-lg font-bold tracking-wide">
+              <div className="text-white font-sans text-xs sm:text-sm font-medium tracking-[0.14em] uppercase">
                 REALTY VISION
               </div>
-              <div className="text-[#f2d49a]/80 text-[10px] uppercase tracking-[0.2em]">
+              <div className="text-white/90 font-sans text-[10px] sm:text-xs tracking-[0.12em] uppercase">
                 MASTERY ACADEMY™
               </div>
             </div>
           </a>
 
-          <nav className="hidden lg:flex items-center gap-6">
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="text-sm font-medium text-[#f8f3e8]/90 hover:text-[#f2d49a] transition-colors"
-              >
-                {item.label}
-              </a>
-            ))}
+          <nav className="hidden md:flex items-center gap-2.5 lg:gap-4 xl:gap-5">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeNav === item.label;
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => handleNavClick(item.label)}
+                  className={[
+                    "text-[11px] lg:text-xs transition-colors whitespace-nowrap pb-1 border-b-2",
+                    isActive
+                      ? "text-[#d4a64a] font-bold border-[#c89b3c]"
+                      : "text-[#f8f3e8]/85 font-medium border-transparent hover:text-[#d4a64a]",
+                  ].join(" ")}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => openGhlOrModal(GHL_CONFIG.waitlistUrl, "waitlist")}
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 lg:px-4 py-2 rounded-[12px] bg-champagne text-[#061324] hover:opacity-95 text-[11px] lg:text-xs font-bold transition-opacity shadow-md whitespace-nowrap"
+            >
+              Join the Waitlist
+            </button>
             <button
               type="button"
               onClick={() => openGhlOrModal(GHL_CONFIG.studentLoginUrl, "login")}
-              className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-[14px] bg-champagne text-[#061324] hover:opacity-95 text-sm font-bold transition-opacity shadow-md"
+              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 lg:px-3.5 py-2 rounded-[12px] border border-[#d9b675]/55 text-[#f2d49a] hover:bg-[#0e2440] text-[11px] lg:text-xs font-semibold transition-colors whitespace-nowrap"
             >
-              <User size={15} />
-              Student Login
+              <User size={14} />
+              <span className="hidden lg:inline">Student Login</span>
+              <span className="lg:hidden">Login</span>
             </button>
 
             <button
               type="button"
               onClick={() => setMobileOpen((p) => !p)}
               aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-              className="lg:hidden p-2 rounded-[12px] border border-[#d9b675]/35 text-[#f2d49a]"
+              className="md:hidden p-2 rounded-[12px] border border-[#d9b675]/35 text-[#f2d49a]"
             >
-              {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+              {mobileOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </div>
 
         {mobileOpen && (
-          <div className="lg:hidden border-t border-[#d9b675]/20 bg-[#081a30] px-5 py-4 space-y-2">
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="block px-4 py-2.5 rounded-[12px] text-base text-[#f8f3e8] hover:bg-[#0e2440] hover:text-[#f2d49a]"
+          <div className="md:hidden border-t border-[#d9b675]/20 bg-[#081a30] px-5 py-4 space-y-2">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeNav === item.label;
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => {
+                    handleNavClick(item.label);
+                    setMobileOpen(false);
+                  }}
+                  className={[
+                    "block px-4 py-2.5 rounded-[12px] text-sm transition-colors",
+                    isActive
+                      ? "bg-[#0e2440] text-[#d4a64a] font-bold border border-[#c89b3c]/65"
+                      : "text-[#f8f3e8] hover:bg-[#0e2440] hover:text-[#d4a64a]",
+                  ].join(" ")}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
+            <div className="grid grid-cols-2 gap-2.5 pt-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  openGhlOrModal(GHL_CONFIG.waitlistUrl, "waitlist");
+                }}
+                className="py-2.5 rounded-[12px] bg-champagne text-[#061324] font-bold text-sm"
               >
-                {item.label}
-              </a>
-            ))}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                openGhlOrModal(GHL_CONFIG.studentLoginUrl, "login");
-              }}
-              className="w-full mt-2 py-3 rounded-[16px] bg-champagne text-[#061324] font-bold text-base"
-            >
-              Student Login
-            </button>
+                Join the Waitlist
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  openGhlOrModal(GHL_CONFIG.studentLoginUrl, "login");
+                }}
+                className="py-2.5 rounded-[12px] border border-[#d9b675]/55 text-[#f2d49a] font-semibold text-sm"
+              >
+                Student Login
+              </button>
+            </div>
           </div>
         )}
       </header>
@@ -281,7 +380,7 @@ export default function HomePage() {
         ════════════════════════════════════════════════════════════ */}
         <section
           id="home"
-          className="relative overflow-hidden bg-[#061324] border-b border-[#d9b675]/30 py-14 sm:py-20"
+          className="relative overflow-hidden bg-[#061324] border-b border-[#d9b675]/30 py-10 sm:py-12"
         >
           {/* Dusk Skyline Backdrop + Sweeping Gold Arc */}
           <div className="absolute inset-0 opacity-35 pointer-events-none">
@@ -334,7 +433,7 @@ export default function HomePage() {
                     transition: { duration: 0.7, ease: EASE_LUXURY },
                   },
                 }}
-                className="text-4xl sm:text-5xl lg:text-[56px] text-white leading-[1.12]"
+                className="text-3xl sm:text-4xl lg:text-[44px] text-white leading-[1.14]"
               >
                 Build the <span className="text-champagne italic">Vision.</span>
                 <br />
@@ -352,7 +451,7 @@ export default function HomePage() {
                     transition: { duration: 0.65, ease: EASE_LUXURY },
                   },
                 }}
-                className="text-base sm:text-lg text-[#f8f3e8]/90 max-w-xl leading-relaxed"
+                className="text-sm sm:text-base text-[#f8f3e8]/90 max-w-xl leading-relaxed"
               >
                 Transform the way you approach real estate through strategic
                 business education, proven professional experience, intelligent
@@ -597,6 +696,8 @@ export default function HomePage() {
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-7">
                 {[
                   {
+                    id: "academy",
+                    navLabel: "The Academy",
                     title: "The Complete Realty Vision Mastery Academy™",
                     img: "/assets/dusk-skyline.jpg",
                     imgPos: "object-center",
@@ -606,6 +707,8 @@ export default function HomePage() {
                     purpose: "waitlist" as ModalPurpose,
                   },
                   {
+                    id: "classes",
+                    navLabel: "Individual Classes",
                     title: "Individual Professional Development Classes",
                     img: "/assets/vision-gap-book.jpg",
                     imgPos: "object-center",
@@ -615,6 +718,8 @@ export default function HomePage() {
                     purpose: "classes" as ModalPurpose,
                   },
                   {
+                    id: "coaching-card",
+                    navLabel: "Private Coaching",
                     title: "Private Business Coaching",
                     img: "/assets/monique-carter.png",
                     imgPos: "object-[center_18%]",
@@ -623,15 +728,23 @@ export default function HomePage() {
                     url: GHL_CONFIG.coachingCalendarUrl,
                     purpose: "coaching" as ModalPurpose,
                   },
-                ].map((card, idx) => (
+                ].map((card, idx) => {
+                  const isCardActive = activeNav === card.navLabel;
+                  return (
                   <motion.div
                     key={card.title}
+                    id={card.id}
                     initial={{ opacity: 0, y: 34 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: false, amount: 0.15 }}
                     transition={{ duration: 0.6, delay: idx * 0.12, ease: EASE_LUXURY }}
                     whileHover={{ y: -7, scale: 1.015 }}
-                    className="rounded-[20px] bg-[#0e2440] border border-[#d9b675]/35 hover:border-[#d9b675]/75 overflow-hidden flex flex-col shadow-[0_14px_38px_rgba(0,0,0,0.35)] transition-colors"
+                    className={[
+                      "scroll-mt-24 rounded-[20px] bg-[#0e2440] border overflow-hidden flex flex-col shadow-[0_14px_38px_rgba(0,0,0,0.35)] transition-all",
+                      isCardActive
+                        ? "border-[#f2d49a] ring-2 ring-[#d9b675]/45 shadow-[0_18px_46px_rgba(217,182,117,0.2)]"
+                        : "border-[#d9b675]/35 hover:border-[#d9b675]/75",
+                    ].join(" ")}
                   >
                     <div className="relative h-56 w-full bg-[#061324]">
                       <Image
@@ -659,7 +772,8 @@ export default function HomePage() {
                       </motion.button>
                     </div>
                   </motion.div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
@@ -850,58 +964,23 @@ export default function HomePage() {
                     Profitable Businesses.
                   </p>
 
-                  {guideSent ? (
-                    <motion.div
-                      initial={{ opacity: 0, scale: 0.96 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      className="rounded-[14px] bg-white border border-[#c89b3c] p-4 text-sm text-[#061324] space-y-3"
+                  <div className="pt-2 space-y-2.5">
+                    <motion.button
+                      whileHover={{ y: -2, scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                      type="button"
+                      onClick={() =>
+                        openGhlOrModal(GHL_CONFIG.resourcesUrl, "resources")
+                      }
+                      className="w-full py-3.5 px-5 rounded-[14px] bg-champagne text-[#061324] font-bold text-sm hover:opacity-95 transition-opacity shadow-sm"
                     >
-                      <p>
-                        <strong>Thank you, {guideName}!</strong> Your copy of{" "}
-                        <em>The Vision Gap</em> is downloading now (and a copy is
-                        reserved for <strong>{guideEmail}</strong>).
-                      </p>
-                      <a
-                        href="/assets/The-Vision-Gap-Executive-Guide.pdf"
-                        download="The-Vision-Gap-Executive-Guide.pdf"
-                        className="inline-flex items-center justify-center w-full py-2.5 px-4 rounded-[12px] bg-champagne text-[#061324] font-bold text-xs hover:opacity-95 transition-opacity"
-                      >
-                        Download Executive Guide PDF Again ›
-                      </a>
-                    </motion.div>
-                  ) : (
-                    <form onSubmit={handleGuideSubmit} className="space-y-2.5 pt-1" noValidate>
-                      <input
-                        type="text"
-                        value={guideName}
-                        onChange={(e) => setGuideName(e.target.value)}
-                        placeholder="Full Name"
-                        className="w-full px-3.5 py-2.5 rounded-[12px] bg-white border border-slate-300 text-sm text-[#061324] placeholder-slate-400 focus:border-[#c89b3c] focus:outline-none"
-                      />
-                      <input
-                        type="email"
-                        value={guideEmail}
-                        onChange={(e) => setGuideEmail(e.target.value)}
-                        placeholder="Email Address"
-                        className="w-full px-3.5 py-2.5 rounded-[12px] bg-white border border-slate-300 text-sm text-[#061324] placeholder-slate-400 focus:border-[#c89b3c] focus:outline-none"
-                      />
-                      {guideError && (
-                        <p className="text-xs text-red-600 font-medium">{guideError}</p>
-                      )}
-                      <motion.button
-                        whileHover={{ y: -2, scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
-                        type="submit"
-                        className="w-full py-3 px-4 rounded-[14px] bg-champagne text-[#061324] font-bold text-sm hover:opacity-95 transition-opacity shadow-sm"
-                      >
-                        Download My Free Guide ›
-                      </motion.button>
-                      <p className="flex items-center justify-center gap-1.5 text-[11px] text-[#0e2440]/65">
-                        <Lock size={11} />
-                        Your information is private and secure.
-                      </p>
-                    </form>
-                  )}
+                      Download My Free Guide ›
+                    </motion.button>
+                    <p className="flex items-center justify-center gap-1.5 text-[11px] text-[#0e2440]/65">
+                      <Lock size={11} />
+                      Complimentary instant access for real estate professionals.
+                    </p>
+                  </div>
                 </div>
               </div>
             </motion.div>
@@ -911,7 +990,12 @@ export default function HomePage() {
         {/* ════════════════════════════════════════════════════════════
             TESTIMONIALS (#testimonials — SCROLLABLE 6-CARD CAROUSEL)
         ════════════════════════════════════════════════════════════ */}
-        <section id="testimonials" className="bg-[#061324] py-20 border-b border-[#d9b675]/20">
+        <section
+          id="testimonials"
+          onMouseEnter={() => setReviewsPaused(true)}
+          onMouseLeave={() => setReviewsPaused(false)}
+          className="bg-[#061324] py-16 border-b border-[#d9b675]/20"
+        >
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
@@ -1256,10 +1340,10 @@ export default function HomePage() {
           <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#f8f3e8]/65">
             <p>© 2026 Realty Vision Mastery Academy™. All Rights Reserved.</p>
             <div className="flex items-center gap-5">
-              <a href="#home" className="hover:text-[#f2d49a] transition-colors">
+              <a href="/privacy-policy" className="hover:text-[#f2d49a] transition-colors">
                 Privacy Policy
               </a>
-              <a href="#home" className="hover:text-[#f2d49a] transition-colors">
+              <a href="/terms-of-service" className="hover:text-[#f2d49a] transition-colors">
                 Terms of Service
               </a>
             </div>

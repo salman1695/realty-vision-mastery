@@ -46,6 +46,14 @@ export default function ExecutiveModal({ modal, onClose }: ExecutiveModalProps) 
     }
     setError("");
     setSubmitted(true);
+    if (modal.purpose === "resources") {
+      const link = document.createElement("a");
+      link.href = "/assets/The-Vision-Gap-Executive-Guide.pdf";
+      link.download = "The-Vision-Gap-Executive-Guide.pdf";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
   };
 
   return (
