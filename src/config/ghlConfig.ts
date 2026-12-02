@@ -5,11 +5,13 @@
  * built-in rounded executive modal instead.
  */
 export const GHL_CONFIG = {
-  waitlistUrl: "https://api.leadconnectorhq.com/widget/form/A8C8sizbmLUDVtftT7lj",
-  classesUrl: "",
-  coachingCalendarUrl: "https://api.leadconnectorhq.com/widget/booking/CoGzMGjYiloAvwsmUMS2",
-  resourcesUrl: "https://api.leadconnectorhq.com/widget/form/aTqaYlW9c6Zj4VoDdQQ9",
-  studentLoginUrl: "",
+  // Temporary local luxury form templates (in /public/ghl-forms/) for preview & GHL handoff.
+  // Replace with live GHL funnel/form URLs once the GHL developer provides them.
+  waitlistUrl: "/ghl-forms/waitlist-form.html", // Previous GHL: "https://api.leadconnectorhq.com/widget/form/A8C8sizbmLUDVtftT7lj"
+  classesUrl: "/ghl-forms/classes-form.html",
+  coachingCalendarUrl: "/ghl-forms/coaching-form.html", // Previous GHL: "https://api.leadconnectorhq.com/widget/booking/CoGzMGjYiloAvwsmUMS2"
+  resourcesUrl: "/ghl-forms/resources-form.html", // Previous GHL: "https://api.leadconnectorhq.com/widget/form/aTqaYlW9c6Zj4VoDdQQ9"
+  studentLoginUrl: "/ghl-forms/student-portal-form.html",
   social: {
     facebook: "",
     instagram: "",
